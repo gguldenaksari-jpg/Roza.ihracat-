@@ -1,1 +1,1985 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roza Dış Ticaret Danışmanlığı | Roza Außenhandelsberatung</title>
+  <meta name="description" content="Stratejik dış ticaret danışmanlığı, pazar araştırması, müşteri bulma, eğitim ve mevzuat rehberliği. Türkçe, Almanca ve İngilizce." />
 
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#091723',
+              900: '#0F2537',
+              800: '#17364F',
+              700: '#214A6B',
+            },
+            gold: {
+              400: '#D4B064',
+              500: '#C59B48',
+              600: '#A88135',
+            },
+            slatebg: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- jsPDF for Instant Client-Side Branded PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="bg-slatebg text-slate-800 antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-24 right-6 z-50 hidden max-w-sm rounded-xl bg-navy-900 px-5 py-4 text-sm text-white shadow-2xl border border-gold-500/40 transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950 font-bold text-xs">✓</span>
+      <p id="toast-message" class="leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-400 font-display text-xl font-extrabold shadow-sm ring-1 ring-gold-500/30 transition group-hover:bg-navy-800">
+          R
+        </div>
+        <div>
+          <span id="nav-brand-title" class="block font-display text-base sm:text-lg font-bold tracking-tight text-navy-900 leading-tight">
+            Roza Dış Ticaret
+          </span>
+          <span id="nav-brand-sub" class="block text-[11px] font-medium uppercase tracking-widest text-gold-600">
+            Danışmanlığı
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#services" data-i18n="nav.services" class="hover:text-navy-900 transition">Hizmetler</a>
+        <a href="#egitim-paketleri" data-i18n="nav.packages" class="hover:text-navy-900 transition">Eğitim Paketleri</a>
+        <a href="#scope" data-i18n="nav.scope" class="hover:text-navy-900 transition">Çalışma Kapsamı</a>
+        <a href="#templates" data-i18n="nav.templates" class="hover:text-navy-900 transition">Evrak Şablonları (PDF)</a>
+        <a href="#about" data-i18n="nav.about" class="hover:text-navy-900 transition">Hakkımda</a>
+        <a href="#contact" data-i18n="nav.contact" class="hover:text-navy-900 transition">İletişim</a>
+      </nav>
+
+      <!-- Language Switcher + Primary CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <!-- TR / DE / EN Switcher -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 ring-1 ring-slate-200/80" role="group" aria-label="Language Switcher">
+          <button type="button" onclick="setLanguage('tr')" id="lang-btn-tr" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold transition bg-navy-900 text-white shadow-sm">
+            TR
+          </button>
+          <button type="button" onclick="setLanguage('de')" id="lang-btn-de" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold transition text-slate-600 hover:text-navy-900">
+            DE
+          </button>
+          <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="lang-btn rounded-lg px-2.5 py-1.5 text-xs font-bold transition text-slate-600 hover:text-navy-900">
+            EN
+          </button>
+        </div>
+
+        <!-- WhatsApp Header Button -->
+        <a href="https://wa.me/905415956290" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-navy-800 transition">
+          <svg class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span data-i18n="nav.cta">WhatsApp İletişim</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-btn" aria-label="Menu" class="lg:hidden rounded-xl p-2.5 text-slate-700 hover:bg-slate-100">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-4 py-4 lg:hidden">
+      <div class="flex flex-col space-y-3 text-sm font-medium text-slate-700">
+        <a href="#services" onclick="closeMobileMenu()" data-i18n="nav.services" class="rounded-lg px-3 py-2 hover:bg-slate-50">Hizmetler</a>
+        <a href="#egitim-paketleri" onclick="closeMobileMenu()" data-i18n="nav.packages" class="rounded-lg px-3 py-2 hover:bg-slate-50">Eğitim Paketleri</a>
+        <a href="#scope" onclick="closeMobileMenu()" data-i18n="nav.scope" class="rounded-lg px-3 py-2 hover:bg-slate-50">Çalışma Kapsamı</a>
+        <a href="#templates" onclick="closeMobileMenu()" data-i18n="nav.templates" class="rounded-lg px-3 py-2 hover:bg-slate-50">Evrak Şablonları (PDF)</a>
+        <a href="#about" onclick="closeMobileMenu()" data-i18n="nav.about" class="rounded-lg px-3 py-2 hover:bg-slate-50">Hakkımda</a>
+        <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav.contact" class="rounded-lg px-3 py-2 hover:bg-slate-50">İletişim</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-navy-900 text-white">
+    <!-- Subtle Geometric Background Accent -->
+    <div class="pointer-events-none absolute inset-0 opacity-15">
+      <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-500 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-10 h-80 w-80 rounded-full bg-sky-500 blur-3xl"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Hero Left Text -->
+        <div class="lg:col-span-7">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-navy-800/80 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-400">
+            <span class="h-2 w-2 rounded-full bg-gold-400"></span>
+            <span data-i18n="hero.badge">TR • DE • EN | Stratejik İhracat & Dış Ticaret Danışmanlığı</span>
+          </div>
+
+          <h1 data-i18n="hero.title" class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.15]">
+            Küresel Pazarlara Açılmanız İçin Stratejik İhracat Yol Haritası
+          </h1>
+
+          <p data-i18n="hero.subtitle" class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            2018’den bu yana saha ve üretim tecrübesi, uluslararası ticaret akademik uzmanlığı ve anadil seviyesinde Almanca avantajıyla; firmalara ve girişimcilere pazar araştırması, müşteri bulma, eğitim ve mevzuat rehberliği sunuyorum.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a href="https://wa.me/905415956290" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gold-500 px-6 py-4 text-sm font-bold text-navy-950 shadow-lg shadow-gold-500/20 hover:bg-gold-400 transition">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span data-i18n="hero.ctaPrimary">Ücretsiz Ön Görüşme Planla</span>
+            </a>
+
+            <a href="#egitim-paketleri"
+               class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600 bg-navy-800/60 px-6 py-4 text-sm font-semibold text-white hover:border-slate-400 hover:bg-navy-800 transition">
+              <span data-i18n="hero.ctaSecondary">Eğitim Paketlerini İncele</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Key Highlights -->
+          <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-700/70 pt-7">
+            <div>
+              <p class="font-display text-2xl font-extrabold text-gold-400">2018+</p>
+              <p data-i18n="hero.stat1" class="mt-1 text-xs text-slate-300">Saha & Fabrika Deneyimi</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-extrabold text-gold-400">DE / TR / EN</p>
+              <p data-i18n="hero.stat2" class="mt-1 text-xs text-slate-300">Anadil Seviyesinde Almanca</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-extrabold text-gold-400">%100</p>
+              <p data-i18n="hero.stat3" class="mt-1 text-xs text-slate-300">Strateji & Rehberlik Odaklı</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Card: Executive Value Summary -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-700/80 bg-navy-800/70 p-6 sm:p-8 backdrop-blur-sm shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+              <span data-i18n="hero.cardHeader" class="font-display text-sm font-bold uppercase tracking-wider text-gold-400">
+                Danışmanlık Odağımız
+              </span>
+              <span class="rounded-lg bg-navy-900 px-2.5 py-1 text-xs font-medium text-slate-300">B2B Export</span>
+            </div>
+
+            <ul class="mt-6 space-y-4 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">1</span>
+                <span data-i18n="hero.point1">İhracat hazırlık analizi ve kurumsal süreç kurgusu</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">2</span>
+                <span data-i18n="hero.point2">Almanya (DACH) ve Avrupa başta olmak üzere hedef pazar & alıcı tespiti</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">3</span>
+                <span data-i18n="hero.point3">Uygulamalı dış ticaret eğitimleri ve mevzuat rehberliği</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold">4</span>
+                <span data-i18n="hero.point4">Hazır dış ticaret evrak şablonları (PDF formatında anında indirme)</span>
+              </li>
+            </ul>
+
+            <div class="mt-7 rounded-xl bg-navy-900/90 p-4 border border-slate-700/80">
+              <p data-i18n="hero.cardNote" class="text-xs leading-relaxed text-slate-300">
+                * Gümrükleme, banka işlemleri ve nakliye/lojistik gibi operasyonel yürütme süreçleri yerine; firmanızın kendi ihracat kasını inşa etmesini sağlayan stratejik rehberlik sunulur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section (7 Core Pillars) -->
+  <section id="services" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <span data-i18n="services.eyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">
+          Uzmanlık Alanlarımız
+        </span>
+        <h2 data-i18n="services.title" class="mt-2 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+          Dış Ticaret & İhracat Danışmanlığı Hizmetleri
+        </h2>
+        <p data-i18n="services.subtitle" class="mt-4 text-base text-slate-600">
+          İhracata ilk kez başlayacak girişimcilerden mevcut yurt dışı satışlarını büyütmek isteyen üretici firmalara kadar uçtan uca bilgi ve strateji desteği.
+        </p>
+      </div>
+
+      <!-- 7 Cards Grid -->
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Service 1 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 data-i18n="s1.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Süreç Analizi ve Rehberlik
+          </h3>
+          <p data-i18n="s1.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Firmanızın mevcut ürün, fiyatlandırma ve organizasyon yapısını analiz ederek ihracata hazırlık seviyesini belirliyor ve adım adım uygulama rehberliği sunuyoruz.
+          </p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <h3 data-i18n="s2.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Kişiye ve Firmaya Özel Yol Haritası
+          </h3>
+          <p data-i18n="s2.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Her sektörün dinamikleri farklıdır. Ürün grubunuza, bütçenize ve hedeflerinize özel kısa, orta ve uzun vadeli ihracat aksiyon planı oluşturuyoruz.
+          </p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 data-i18n="s3.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Dış Ticaret Eğitimleri
+          </h3>
+          <p data-i18n="s3.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Firma ekiplerine ve bireysel katılımcılara yönelik; teslim şekilleri (Incoterms), ödeme yöntemleri, teklif hazırlama ve ihracat terminolojisi üzerine pratik eğitimler.
+          </p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <h3 data-i18n="s4.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Pazar Araştırması
+          </h3>
+          <p data-i18n="s4.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            GTİP bazlı ithalat-ihracat verileri, rakip fiyat analizleri ve özellikle Almanya & Avrupa pazar dinamikleri doğrultusunda en verimli hedef ülkeleri tespit ediyoruz.
+          </p>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 data-i18n="s5.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Müşteri Bulma ve Hedef Alıcı Tespiti
+          </h3>
+          <p data-i18n="s5.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Hedef ülkelerdeki ithalatçı, toptancı ve distribütör firmaların listelenmesi, karar verici iletişimi ve Almanca/İngilizce profesyonel ilk temas kurgusu.
+          </p>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 data-i18n="s6.title" class="mt-5 font-display text-lg font-bold text-navy-900">
+            Evrak Şablonları (PDF İndirme)
+          </h3>
+          <p data-i18n="s6.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Proforma fatura, ihracat teklif formu ve ihracata hazırlık kontrol listesi gibi temel ticari doküman şablonlarını sayfamızdan ücretsiz PDF olarak indirebilirsiniz.
+          </p>
+        </div>
+
+        <!-- Service 7 (Centered on Large Screens) -->
+        <div class="group rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-lg sm:col-span-2 lg:col-span-3 lg:mx-auto lg:max-w-xl">
+          <div class="flex items-start gap-5">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400 transition group-hover:bg-gold-500 group-hover:text-navy-950">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="s7.title" class="font-display text-lg font-bold text-navy-900">
+                Dış Ticaret Mevzuatı Danışmanlığı
+              </h3>
+              <p data-i18n="s7.desc" class="mt-2 text-sm leading-relaxed text-slate-600">
+                İhracat ve ithalat süreçlerindeki temel mevzuat kuralları, menşe kuralları (EUR.1, ATR), ürün standartları ve ticari sözleşme maddeleri konusunda güncel bilgi ve yönlendirme sağlıyoruz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paid Digital Training Packages Section (Ücretli Dijital Eğitim Paketleri) -->
+  <section id="egitim-paketleri" class="py-16 sm:py-24 bg-gradient-to-b from-slate-100/80 via-white to-slatebg border-t border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <span data-i18n="pkg.eyebrow" class="inline-flex items-center gap-2 rounded-full bg-gold-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-600">
+          Dijital Eğitim & Rehber Setleri
+        </span>
+        <h2 data-i18n="pkg.title" class="mt-3 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+          Dış Ticaret Eğitim Paketleri
+        </h2>
+        <p data-i18n="pkg.subtitle" class="mt-4 text-base text-slate-600">
+          2018’den bu yana saha ve üretim tecrübesiyle hazırlanan kapsamlı PDF eğitim rehberlerini, kontrol listelerini ve hazır iletişim kütüphanelerini satın alarak cihazınıza hemen indirebilirsiniz.
+        </p>
+      </div>
+
+      <!-- 3 Training Packages Grid -->
+      <div class="mt-14 grid gap-8 lg:grid-cols-3 lg:items-stretch">
+        <!-- Package 1: Starter -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm transition hover:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span data-i18n="pkg1.badge" class="rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-navy-900">
+                Başlangıç Seviyesi
+              </span>
+              <span class="text-xs font-semibold text-slate-500">45+ Sayfa PDF</span>
+            </div>
+
+            <h3 data-i18n="pkg1.title" class="mt-5 font-display text-xl font-bold text-navy-900">
+              İhracata Başlangıç & Yol Haritası Paketi
+            </h3>
+            <p data-i18n="pkg1.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              İhracata sıfırdan başlamak isteyen girişimciler ve KOBİ’ler için adım adım temel kavramlar, hazırlık süreci ve kontrol listeleri.
+            </p>
+
+            <!-- Price -->
+            <div class="mt-6 flex items-baseline gap-2 border-y border-slate-100 py-4">
+              <span id="price-starter" class="font-display text-3xl font-extrabold text-navy-900">₺750</span>
+              <span data-i18n="pkg.oneTime" class="text-xs font-medium text-slate-500">/ Tek Seferlik Dijital İndirme</span>
+            </div>
+
+            <!-- Curriculum List -->
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg1.f1">Adım adım ihracata hazırlık ve kurumsal süreç akışı</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg1.f2">GTİP (HS Code) belirleme ve ürün sınıflandırma rehberi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg1.f3">Incoterms 2020 teslim şekilleri karşılaştırma tablosu</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg1.f4">İlk ihracat kontrol listesi ve temel evrak rehberi</span>
+              </li>
+            </ul>
+
+            <!-- Collapsible Curriculum Details -->
+            <div id="curriculum-starter" class="mt-4 hidden rounded-xl bg-slate-50 p-4 text-xs text-slate-600 border border-slate-200/80 space-y-1.5">
+              <p class="font-bold text-navy-900" data-i18n="pkg.modulesTitle">Paket İçeriği & Modüller:</p>
+              <p data-i18n="pkg1.m1">• Modül 1: İhracat Departmanı Kurulumu & Ön Hazırlık</p>
+              <p data-i18n="pkg1.m2">• Modül 2: GTİP Tespiti ve Gümrük Tarife Mantığı</p>
+              <p data-i18n="pkg1.m3">• Modül 3: EXW, FOB, CIF, DAP Teslim Şekilleri Rehberi</p>
+              <p data-i18n="pkg1.m4">• Ek: Düzenlenebilir İhracat Hazırlık Çizelgesi (PDF)</p>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-2.5">
+            <button type="button" onclick="openCheckoutModal('starter')"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-navy-800 transition">
+              <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span data-i18n="pkg.buyBtn">Satın Al ve İndir</span>
+            </button>
+            <button type="button" onclick="toggleCurriculum('starter')"
+                    class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-navy-900 transition">
+              <span data-i18n="pkg.previewBtn">İçeriği İncele</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 2: Bestseller (Highlighted Card) -->
+        <div class="relative flex flex-col justify-between rounded-2xl border-2 border-gold-500 bg-navy-900 p-7 sm:p-8 text-white shadow-2xl lg:-translate-y-2">
+          <div class="absolute -top-3.5 right-6 rounded-full bg-gold-500 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-navy-950 shadow">
+            <span data-i18n="pkg2.badge">En Çok Tercih Edilen</span>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-navy-800 px-3 py-1 text-xs font-bold text-gold-400 border border-gold-500/30">
+                B2B Growth
+              </span>
+              <span class="text-xs font-semibold text-slate-300">68+ Sayfa PDF</span>
+            </div>
+
+            <h3 data-i18n="pkg2.title" class="mt-5 font-display text-xl font-bold text-white">
+              Yurt Dışı Pazar Araştırması & Müşteri Bulma Rehberi
+            </h3>
+            <p data-i18n="pkg2.desc" class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Almanya ve Avrupa başta olmak üzere doğru hedef pazarları belirleme, B2B alıcılara ulaşma ve profesyonel teklif sunma rehberi.
+            </p>
+
+            <!-- Price -->
+            <div class="mt-6 flex items-baseline gap-2 border-y border-slate-700/80 py-4">
+              <span id="price-market" class="font-display text-3xl font-extrabold text-gold-400">₺1.250</span>
+              <span data-i18n="pkg.oneTime" class="text-xs font-medium text-slate-400">/ Tek Seferlik Dijital İndirme</span>
+            </div>
+
+            <!-- Curriculum List -->
+            <ul class="mt-6 space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-400 font-bold">✓</span>
+                <span data-i18n="pkg2.f1">Hedef ülke ve pazar analizi yöntemleri (TradeMap & veri kaynakları)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-400 font-bold">✓</span>
+                <span data-i18n="pkg2.f2">B2B ithalatçı, toptancı ve distribütör bulma kanalları</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-400 font-bold">✓</span>
+                <span data-i18n="pkg2.f3">TR / EN / DE soğuk e-posta ve LinkedIn mesaj şablon kütüphanesi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-400 font-bold">✓</span>
+                <span data-i18n="pkg2.f4">İhracat fiyatlandırma, kâr marjı ve teklif sunum stratejisi</span>
+              </li>
+            </ul>
+
+            <!-- Collapsible Curriculum Details -->
+            <div id="curriculum-market" class="mt-4 hidden rounded-xl bg-navy-800/90 p-4 text-xs text-slate-300 border border-slate-700 space-y-1.5">
+              <p class="font-bold text-gold-400" data-i18n="pkg.modulesTitle">Paket İçeriği & Modüller:</p>
+              <p data-i18n="pkg2.m1">• Modül 1: Veri Odaklı Hedef Pazar Seçimi & Rakip Analizi</p>
+              <p data-i18n="pkg2.m2">• Modül 2: Almanya (DACH) & AB Pazarında Alıcı Bulma Taktikleri</p>
+              <p data-i18n="pkg2.m3">• Modül 3: 15+ Hazır B2B Tanıtım & Takip Mesajı (TR/DE/EN)</p>
+              <p data-i18n="pkg2.m4">• Modül 4: Uluslararası Fiyatlandırma & Numune Yönetimi</p>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-2.5">
+            <button type="button" onclick="openCheckoutModal('market')"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg shadow-gold-500/20 hover:bg-gold-400 transition">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span data-i18n="pkg.buyBtn">Satın Al ve İndir</span>
+            </button>
+            <button type="button" onclick="toggleCurriculum('market')"
+                    class="inline-flex w-full items-center justify-center rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-navy-800 hover:text-white transition">
+              <span data-i18n="pkg.previewBtn">İçeriği İncele</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 3: Complete Bundle -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm transition hover:shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span data-i18n="pkg3.badge" class="rounded-lg bg-gold-500/15 px-3 py-1 text-xs font-bold text-gold-600">
+                Profesyonel Set
+              </span>
+              <span class="text-xs font-semibold text-slate-500">110+ Sayfa PDF</span>
+            </div>
+
+            <h3 data-i18n="pkg3.title" class="mt-5 font-display text-xl font-bold text-navy-900">
+              Kapsamlı Dış Ticaret Uzmanlık & Mevzuat Paketi
+            </h3>
+            <p data-i18n="pkg3.desc" class="mt-2.5 text-sm leading-relaxed text-slate-600">
+              Tüm eğitim modüllerini, ödeme yöntemlerini, mevzuat kurallarını ve gerçek saha vaka analizlerini içeren tam kapsamlı uzmanlık arşivi.
+            </p>
+
+            <!-- Price -->
+            <div class="mt-6 flex items-baseline gap-2 border-y border-slate-100 py-4">
+              <span id="price-complete" class="font-display text-3xl font-extrabold text-navy-900">₺1.950</span>
+              <span data-i18n="pkg.oneTime" class="text-xs font-medium text-slate-500">/ Tek Seferlik Dijital İndirme</span>
+            </div>
+
+            <!-- Curriculum List -->
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg3.f1">Paket 1 ve Paket 2’deki tüm eğitim modülleri ve şablonlar</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg3.f2">Uluslararası ödeme şekilleri (Akreditif, Vesaik Mukabili, Peşin)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg3.f3">Dış ticaret mevzuatı özeti, menşe kuralları (EUR.1, A.TR)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 text-gold-600 font-bold">✓</span>
+                <span data-i18n="pkg3.f4">Ticari risk yönetimi ve gerçek saha vaka analizleri</span>
+              </li>
+            </ul>
+
+            <!-- Collapsible Curriculum Details -->
+            <div id="curriculum-complete" class="mt-4 hidden rounded-xl bg-slate-50 p-4 text-xs text-slate-600 border border-slate-200/80 space-y-1.5">
+              <p class="font-bold text-navy-900" data-i18n="pkg.modulesTitle">Paket İçeriği & Modüller:</p>
+              <p data-i18n="pkg3.m1">• Tüm Başlangıç & Pazar Araştırması Modülleri (Dahil)</p>
+              <p data-i18n="pkg3.m2">• Modül 5: Akreditif (L/C) ve Güvenli Tahsilat Rehberi</p>
+              <p data-i18n="pkg3.m3">• Modül 6: İhracat Mevzuatı, Menşe & Sözleşme Maddeleri</p>
+              <p data-i18n="pkg3.m4">• Modül 7: Üretici Firmalar İçin Vaka Analizleri & Sözlük</p>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-2.5">
+            <button type="button" onclick="openCheckoutModal('complete')"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-navy-800 transition">
+              <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span data-i18n="pkg.buyBtn">Satın Al ve İndir</span>
+            </button>
+            <button type="button" onclick="toggleCurriculum('complete')"
+                    class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-navy-900 transition">
+              <span data-i18n="pkg.previewBtn">İçeriği İncele</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope Notice Banner (Important Transparency Section) -->
+  <section id="scope" class="py-8">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl border-l-4 border-gold-500 bg-navy-900 p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/20 text-gold-400">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 data-i18n="scope.title" class="font-display text-lg font-bold text-gold-400">
+              Çalışma Kapsamı ve Hizmet Sınırları Hakkında Bilgilendirme
+            </h3>
+            <p data-i18n="scope.text" class="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
+              Roza Dış Ticaret Danışmanlığı; yalnızca <strong>stratejik danışmanlık, pazar araştırması, müşteri bulma, eğitim, mevzuat rehberliği ve yol haritası oluşturma</strong> alanlarında hizmet vermektedir. <strong>Gümrükleme, banka işlemleri ve lojistik/nakliye gibi fiziksel veya operasyonel yürütme süreçleri hizmet kapsamımızda yer almamaktadır.</strong> Bu operasyonel adımlarda firmanızın kendi ilgili birimleri veya yetkili gümrük müşavirliği/lojistik çözüm ortaklarıyla ilerlemesi için doğru kurgu ve bilgi altyapısı sağlanır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF Document Templates Section -->
+  <section id="templates" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <span data-i18n="templates.eyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">
+          Ücretsiz Kaynak Merkezi
+        </span>
+        <h2 data-i18n="templates.title" class="mt-2 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+          Dış Ticaret Evrak Şablonları (PDF İndir)
+        </h2>
+        <p data-i18n="templates.subtitle" class="mt-4 text-base text-slate-600">
+          İhracat süreçlerinizde hemen kullanabileceğiniz standart doküman şablonlarını tek tıkla PDF formatında cihazınıza indirebilirsiniz.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- PDF Card 1 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slatebg p-6 shadow-sm transition hover:border-navy-700/40 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">PDF</span>
+              <span class="text-xs font-medium text-slate-400">TR / EN / DE</span>
+            </div>
+            <h3 data-i18n="pdf1.title" class="mt-4 font-display text-base font-bold text-navy-900">
+              Proforma Fatura Şablonu
+            </h3>
+            <p data-i18n="pdf1.desc" class="mt-2 text-xs leading-relaxed text-slate-600">
+              Uluslararası ticarette alıcıya sunulacak ürün, birim fiyat, Incoterms teslim şekli ve ödeme koşullarını içeren standart Proforma Invoice taslağı.
+            </p>
+          </div>
+          <button type="button" onclick="downloadTemplatePDF('proforma')"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white hover:bg-navy-800 transition">
+            <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="templates.downloadBtn">PDF Olarak İndir</span>
+          </button>
+        </div>
+
+        <!-- PDF Card 2 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slatebg p-6 shadow-sm transition hover:border-navy-700/40 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">PDF</span>
+              <span class="text-xs font-medium text-slate-400">TR / EN / DE</span>
+            </div>
+            <h3 data-i18n="pdf2.title" class="mt-4 font-display text-base font-bold text-navy-900">
+              İhracat Teklif & Fiyatlandırma Formu
+            </h3>
+            <p data-i18n="pdf2.desc" class="mt-2 text-xs leading-relaxed text-slate-600">
+              EXW, FOB, CIF teslim şekillerine göre maliyet kalemlerini ve geçerlilik süresini düzenli sunmanızı sağlayan kurumsal teklif şablonu.
+            </p>
+          </div>
+          <button type="button" onclick="downloadTemplatePDF('quotation')"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white hover:bg-navy-800 transition">
+            <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="templates.downloadBtn">PDF Olarak İndir</span>
+          </button>
+        </div>
+
+        <!-- PDF Card 3 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slatebg p-6 shadow-sm transition hover:border-navy-700/40 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">PDF</span>
+              <span class="text-xs font-medium text-slate-400">TR / EN / DE</span>
+            </div>
+            <h3 data-i18n="pdf3.title" class="mt-4 font-display text-base font-bold text-navy-900">
+              İhracata Hazırlık Kontrol Listesi
+            </h3>
+            <p data-i18n="pdf3.desc" class="mt-2 text-xs leading-relaxed text-slate-600">
+              GTİP tespitinden katalog hazırlığına, sertifikasyondan hedef pazar seçimine kadar ihracat öncesi 12 adımlık kontrol listesi.
+            </p>
+          </div>
+          <button type="button" onclick="downloadTemplatePDF('checklist')"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white hover:bg-navy-800 transition">
+            <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="templates.downloadBtn">PDF Olarak İndir</span>
+          </button>
+        </div>
+
+        <!-- PDF Card 4 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slatebg p-6 shadow-sm transition hover:border-navy-700/40 hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">PDF</span>
+              <span class="text-xs font-medium text-slate-400">TR / EN / DE</span>
+            </div>
+            <h3 data-i18n="pdf4.title" class="mt-4 font-display text-base font-bold text-navy-900">
+              Yurt Dışı Alıcı İlk İletişim Şablonu
+            </h3>
+            <p data-i18n="pdf4.desc" class="mt-2 text-xs leading-relaxed text-slate-600">
+              Potansiyel yabancı alıcılara ve distribütörlere gönderilecek profesyonel tanıtım e-postası ve takip mesajı örneği.
+            </p>
+          </div>
+          <button type="button" onclick="downloadTemplatePDF('outreach')"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white hover:bg-navy-800 transition">
+            <svg class="h-4 w-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span data-i18n="templates.downloadBtn">PDF Olarak İndir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section (Hakkımda) -->
+  <section id="about" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Left Photo Frame (Ready for User's Own Portrait) -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-sm">
+            <div class="aspect-[4/5] overflow-hidden rounded-2xl border-2 border-gold-500/40 bg-navy-900 shadow-xl relative flex flex-col items-center justify-center text-center p-6">
+              <!-- Decorative Executive Monogram & Portrait Placeholder -->
+              <div class="h-24 w-24 rounded-full bg-navy-800 border-2 border-gold-400 flex items-center justify-center text-gold-400 font-display text-3xl font-extrabold shadow-inner">
+                R
+              </div>
+              <p class="mt-5 font-display text-lg font-bold text-white">Roza Dış Ticaret Danışmanlığı</p>
+              <p data-i18n="about.photoCaption" class="mt-2 text-xs text-slate-300 leading-relaxed">
+                Kurucu & Dış Ticaret Danışmanı<br/>
+                (Profil fotoğrafınızı buraya ekleyebilirsiniz)
+              </p>
+
+              <!-- Language Badges -->
+              <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <span class="rounded-full bg-navy-800 px-3 py-1 text-[11px] font-semibold text-gold-400 border border-gold-500/30">Deutsch (Muttersprache)</span>
+                <span class="rounded-full bg-navy-800 px-3 py-1 text-[11px] font-semibold text-slate-200 border border-slate-700">Türkçe</span>
+                <span class="rounded-full bg-navy-800 px-3 py-1 text-[11px] font-semibold text-slate-200 border border-slate-700">English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Biography & Credentials -->
+        <div class="lg:col-span-7">
+          <span data-i18n="about.eyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-600">
+            Hakkımda & Uzmanlık Geçmişi
+          </span>
+          <h2 data-i18n="about.title" class="mt-2 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">
+            Akademik Altyapı ve Üretim Sahasından Gelen Dış Ticaret Deneyimi
+          </h2>
+
+          <p data-i18n="about.p1" class="mt-5 text-base leading-relaxed text-slate-600">
+            Almanya doğumluyum ve anadili seviyesinde Almanca biliyorum. Lisans eğitimimi <strong>İşletme</strong> alanında tamamladıktan sonra, uzmanlığımı derinleştirmek amacıyla <strong>Uluslararası Ticaret</strong> alanında yüksek lisans yaptım ve kapsamlı <strong>Dış Ticaret Uzmanlık Eğitimi</strong> aldım.
+          </p>
+
+          <p data-i18n="about.p2" class="mt-4 text-base leading-relaxed text-slate-600">
+            <strong>2018 yılından bu yana</strong> farklı sektörlerde faaliyet gösteren çeşitli firma ve üretim fabrikalarında dış ticaret uzmanı ve danışmanı olarak aktif görev aldım. Hem Avrupa iş kültürünü yakından tanımam hem de Türkiye’deki üretim dinamiklerine hakim olmam sayesinde, firmalara teoriden uzak, doğrudan uygulanabilir ve sonuç odaklı ihracat rehberliği sunuyorum.
+          </p>
+
+          <!-- Credentials Grid -->
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600" data-i18n="about.cred1Label">Eğitim & Akademi</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900" data-i18n="about.cred1Val">İşletme Lisans & Uluslararası Ticaret Yüksek Lisans</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600" data-i18n="about.cred2Label">Sertifikasyon</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900" data-i18n="about.cred2Val">Dış Ticaret Uzmanlık Eğitimi</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600" data-i18n="about.cred3Label">Saha Tecrübesi</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900" data-i18n="about.cred3Val">2018'den Beri Firma & Fabrika Deneyimi</p>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-600" data-i18n="about.cred4Label">Dil Yetkinliği</p>
+              <p class="mt-1 text-sm font-semibold text-navy-900" data-i18n="about.cred4Val">Anadil Seviyesinde Almanca, Türkçe, İngilizce</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 sm:py-24 bg-navy-900 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <!-- Left Direct Contact Info -->
+        <div class="lg:col-span-5">
+          <span data-i18n="contact.eyebrow" class="text-xs font-bold uppercase tracking-widest text-gold-400">
+            İletişime Geçin
+          </span>
+          <h2 data-i18n="contact.title" class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+            İhracat Yolculuğunuzu Birlikte Planlayalım
+          </h2>
+          <p data-i18n="contact.subtitle" class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+            Süreç analizi, pazar araştırması, müşteri bulma veya dış ticaret eğitimleri hakkında ön görüşme talep etmek için doğrudan WhatsApp, Instagram veya e-posta üzerinden ulaşabilirsiniz.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/905415956290" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-4 rounded-2xl border border-slate-700/80 bg-navy-800/70 p-4 hover:border-gold-500/60 transition">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400">WhatsApp</p>
+                <p class="font-display text-base font-bold text-white">0541 595 62 90</p>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/roza.ihracatdanismanligi" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-4 rounded-2xl border border-slate-700/80 bg-navy-800/70 p-4 hover:border-gold-500/60 transition">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pink-500/20 text-pink-400">
+                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400">Instagram</p>
+                <p class="font-display text-base font-bold text-white">@roza.ihracatdanismanligi</p>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:roza.ihracat@gmail.com"
+               class="flex items-center gap-4 rounded-2xl border border-slate-700/80 bg-navy-800/70 p-4 hover:border-gold-500/60 transition">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-500/20 text-gold-400">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-medium text-slate-400">E-Mail</p>
+                <p class="font-display text-base font-bold text-white">roza.ihracat@gmail.com</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-white p-6 sm:p-9 text-slate-800 shadow-2xl">
+            <h3 data-i18n="form.title" class="font-display text-xl font-bold text-navy-900 sm:text-2xl">
+              Hızlı Danışmanlık Talebi Oluşturun
+            </h3>
+            <p data-i18n="form.subtitle" class="mt-1.5 text-sm text-slate-500">
+              Bilgilerinizi doldurun, mesajınızı otomatik hazırlayıp tek tıkla WhatsApp veya E-posta ile gönderin.
+            </p>
+
+            <form id="inquiry-form" class="mt-6 space-y-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="f-name" data-i18n="form.nameLabel" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Ad Soyad / Firma Adı *</label>
+                  <input type="text" id="f-name" required placeholder="Örn: Ahmet Yılmaz / ABC Makina"
+                         class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15" />
+                </div>
+                <div>
+                  <label for="f-service" data-i18n="form.serviceLabel" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">İlgilendiğiniz Hizmet</label>
+                  <select id="f-service"
+                          class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15">
+                    <option value="Süreç Analizi / Rehberlik" data-i18n="s1.title">Süreç Analizi ve Rehberlik</option>
+                    <option value="Kişiye/Firmaya Özel Yol Haritası" data-i18n="s2.title">Kişiye ve Firmaya Özel Yol Haritası</option>
+                    <option value="Dış Ticaret Eğitimleri" data-i18n="s3.title">Dış Ticaret Eğitimleri</option>
+                    <option value="Pazar Araştırması" data-i18n="s4.title">Pazar Araştırması</option>
+                    <option value="Müşteri Bulma" data-i18n="s5.title">Müşteri Bulma ve Hedef Alıcı Tespiti</option>
+                    <option value="Dış Ticaret Mevzuatı" data-i18n="s7.title">Dış Ticaret Mevzuatı Danışmanlığı</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="f-product" data-i18n="form.productLabel" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Ürün Grubu & Hedef Ülke</label>
+                <input type="text" id="f-product" placeholder="Örn: Tekstil / Almanya ve Avrupa pazarı"
+                       class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15" />
+              </div>
+
+              <div>
+                <label for="f-message" data-i18n="form.msgLabel" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Kısa Notunuz *</label>
+                <textarea id="f-message" rows="3" required placeholder="İhracat hedefleriniz veya destek almak istediğiniz konu hakkında kısaca bilgi verin..."
+                          class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15"></textarea>
+              </div>
+
+              <div class="grid gap-3 pt-2 sm:grid-cols-2">
+                <button type="button" onclick="submitInquiry('whatsapp')"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition">
+                  <span data-i18n="form.sendWa">WhatsApp ile Gönder</span>
+                </button>
+                <button type="button" onclick="submitInquiry('email')"
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-navy-800 transition">
+                  <span data-i18n="form.sendMail">E-Posta ile Gönder</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-navy-950 py-10 text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-gold-400 font-display font-bold border border-gold-500/30">
+          R
+        </div>
+        <span class="font-display text-sm font-bold text-white">Roza Dış Ticaret Danışmanlığı</span>
+      </div>
+
+      <p data-i18n="footer.copy" class="text-xs text-center sm:text-left">
+        © 2026 Roza Dış Ticaret Danışmanlığı. Tüm hakları saklıdır. (TR • DE • EN)
+      </p>
+
+      <div class="flex items-center gap-4 text-xs">
+        <a href="https://wa.me/905415956290" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition">WhatsApp</a>
+        <span>•</span>
+        <a href="https://instagram.com/roza.ihracatdanismanligi" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition">Instagram</a>
+        <span>•</span>
+        <a href="mailto:roza.ihracat@gmail.com" class="hover:text-gold-400 transition">E-Mail</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="https://wa.me/905415956290" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+     class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xl hover:bg-emerald-500 hover:scale-105 transition">
+    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </a>
+
+  <!-- Paid Training Package Checkout & Instant Unlock Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-sm p-4 sm:p-6">
+    <div class="flex min-h-full items-center justify-center">
+      <div class="relative w-full max-w-xl rounded-2xl bg-white p-6 sm:p-8 text-slate-800 shadow-2xl border border-slate-200">
+        <!-- Close Modal Button -->
+        <button type="button" onclick="closeCheckoutModal()" aria-label="Close"
+                class="absolute right-4 top-4 rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <!-- STEP 1: Checkout Form & Payment Options -->
+        <div id="checkout-step-form">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-600">
+            <span>Roza Digital Academy</span>
+            <span>•</span>
+            <span data-i18n="modal.secureTag">Güvenli Dijital Teslimat</span>
+          </div>
+
+          <h3 id="modal-pkg-title" class="mt-2 font-display text-xl font-extrabold text-navy-900 sm:text-2xl">
+            İhracata Başlangıç & Yol Haritası Paketi
+          </h3>
+
+          <!-- Package Summary Box -->
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-slate-50 p-4 border border-slate-200/80">
+            <div>
+              <p id="modal-pkg-files" class="text-xs font-medium text-slate-600">45+ Sayfa PDF Rehber + Hazırlık Şablonları</p>
+              <p data-i18n="modal.instantAccess" class="mt-0.5 text-[11px] font-semibold text-emerald-700">✓ Ödeme sonrası anında PDF indirme erişimi</p>
+            </div>
+            <div class="text-right">
+              <span id="modal-pkg-price" class="font-display text-2xl font-extrabold text-navy-900">₺750</span>
+            </div>
+          </div>
+
+          <!-- Buyer Info Inputs -->
+          <div class="mt-5 space-y-3.5">
+            <div class="grid gap-3.5 sm:grid-cols-2">
+              <div>
+                <label for="co-name" data-i18n="modal.nameLabel" class="block text-xs font-semibold text-slate-700">Ad Soyad *</label>
+                <input type="text" id="co-name" required placeholder="Adınız Soyadınız"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15" />
+              </div>
+              <div>
+                <label for="co-email" data-i18n="modal.emailLabel" class="block text-xs font-semibold text-slate-700">E-Posta Adresi *</label>
+                <input type="email" id="co-email" required placeholder="ornek@firma.com"
+                       class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15" />
+              </div>
+            </div>
+            <div>
+              <label for="co-company" data-i18n="modal.companyLabel" class="block text-xs font-semibold text-slate-700">Telefon / Firma Adı (Opsiyonel)</label>
+              <input type="text" id="co-company" placeholder="05XX XXX XX XX / Firma Adı"
+                     class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/15" />
+            </div>
+          </div>
+
+          <!-- Payment Method Tabs -->
+          <div class="mt-5">
+            <p data-i18n="modal.payMethodTitle" class="text-xs font-bold uppercase tracking-wider text-slate-500">Ödeme Yöntemi Seçin</p>
+            <div class="mt-2 grid grid-cols-2 gap-2.5">
+              <button type="button" id="pay-tab-online" onclick="selectPaymentTab('online')"
+                      class="rounded-xl border-2 border-navy-900 bg-navy-900/5 px-3 py-2.5 text-xs font-bold text-navy-900 transition">
+                <span data-i18n="modal.tabOnline">Online Kart (Shopier / İyzico)</span>
+              </button>
+              <button type="button" id="pay-tab-transfer" onclick="selectPaymentTab('transfer')"
+                      class="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition">
+                <span data-i18n="modal.tabTransfer">Havale / EFT & WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment Method 1 Panel: Shopier / Iyzico -->
+          <div id="pay-panel-online" class="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600 space-y-3">
+            <p data-i18n="modal.onlineDesc" class="leading-relaxed">
+              Kredi veya banka kartınızla 256-bit SSL korumalı <strong>Shopier / İyzico</strong> ödeme sayfası üzerinden güvenle ödeme yapabilirsiniz.
+            </p>
+            <div class="flex flex-col gap-2.5 sm:flex-row">
+              <button type="button" onclick="proceedExternalPayment()"
+                      class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-navy-900 px-4 py-3 text-xs font-bold text-white hover:bg-navy-800 transition">
+                <span data-i18n="modal.openGatewayBtn">Ödeme Sayfasına Git (Shopier)</span>
+                <span>↗</span>
+              </button>
+              <button type="button" onclick="completeDemoPurchase()"
+                      class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-3 text-xs font-extrabold text-navy-950 hover:bg-gold-400 transition">
+                <span data-i18n="modal.demoUnlockBtn">Ödemeyi Onayla & İndir (Demo)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Payment Method 2 Panel: Bank Transfer / WhatsApp -->
+          <div id="pay-panel-transfer" class="mt-4 hidden rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600 space-y-3">
+            <p data-i18n="modal.transferDesc" class="leading-relaxed">
+              Havale/EFT ile ödeme yapmak veya IBAN bilgisi almak için sipariş özetinizi doğrudan WhatsApp hattımıza iletebilirsiniz.
+            </p>
+            <div class="flex flex-col gap-2.5 sm:flex-row">
+              <button type="button" onclick="sendTransferWhatsApp()"
+                      class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-xs font-bold text-white hover:bg-emerald-700 transition">
+                <span data-i18n="modal.waOrderBtn">WhatsApp ile Sipariş & IBAN İste</span>
+              </button>
+              <button type="button" onclick="completeDemoPurchase()"
+                      class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-3 text-xs font-extrabold text-navy-950 hover:bg-gold-400 transition">
+                <span data-i18n="modal.demoUnlockBtn">Ödemeyi Onayla & İndir (Demo)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Unlocked Download Screen -->
+        <div id="checkout-step-unlocked" class="hidden text-center py-2">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-2xl font-bold">
+            ✓
+          </div>
+          <h3 data-i18n="modal.successTitle" class="mt-4 font-display text-2xl font-extrabold text-navy-900">
+            Eğitim Paketiniz Hazır!
+          </h3>
+          <p id="unlocked-subtitle" class="mt-2 text-sm text-slate-600">
+            Satın alma işleminiz onaylandı. Eğitim rehberiniz PDF olarak cihazınıza indirilebilir.
+          </p>
+
+          <!-- Receipt / Access Code Box -->
+          <div class="mt-5 rounded-xl bg-navy-900 p-4 text-left text-xs text-slate-200 space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-400" data-i18n="modal.receiptCodeLabel">Erişim / Sipariş Kodu:</span>
+              <span id="unlocked-order-code" class="font-mono font-bold text-gold-400">ROZA-2026-8492</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400" data-i18n="modal.receiptBuyerLabel">Katılımcı:</span>
+              <span id="unlocked-buyer-name" class="font-semibold text-white">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400" data-i18n="modal.receiptPkgLabel">Paket:</span>
+              <span id="unlocked-pkg-name" class="font-semibold text-white">-</span>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <button type="button" onclick="downloadPurchasedPackagePDF()"
+                    class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3.5 text-sm font-extrabold text-navy-950 shadow-lg hover:bg-gold-400 transition">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              <span data-i18n="modal.downloadNowBtn">Eğitim Paketini İndir (PDF)</span>
+            </button>
+            <button type="button" onclick="closeCheckoutModal()"
+                    class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+              <span data-i18n="modal.closeBtn">Kapat</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multilingual Translations & Interactive Scripts -->
+  <script>
+    let currentLang = 'tr';
+    let selectedPackageKey = 'starter';
+
+    // Easily configurable Shopier / Iyzico payment links for each package
+    const PAYMENT_LINKS = {
+      starter: '',  // Örn: 'https://www.shopier.com/roza-ihracat-baslangic'
+      market: '',   // Örn: 'https://www.shopier.com/roza-pazar-arastirmasi'
+      complete: ''  // Örn: 'https://www.shopier.com/roza-kapsamli-uzmanlik'
+    };
+
+    const TRAINING_PACKAGES = {
+      starter: {
+        prices: { tr: '₺750', de: '25 €', en: '$28' },
+        filesInfo: {
+          tr: '45+ Sayfa PDF Rehber + Hazırlık Şablonları',
+          de: '45+ Seiten PDF-Leitfaden + Vorlagen',
+          en: '45+ Page PDF Guidebook + Readiness Templates'
+        }
+      },
+      market: {
+        prices: { tr: '₺1.250', de: '39 €', en: '$42' },
+        filesInfo: {
+          tr: '68+ Sayfa PDF Rehber + TR/EN/DE Mesaj Kütüphanesi',
+          de: '68+ Seiten PDF-Leitfaden + B2B-Nachrichtenbibliothek',
+          en: '68+ Page PDF Guidebook + TR/EN/DE Outreach Library'
+        }
+      },
+      complete: {
+        prices: { tr: '₺1.950', de: '59 €', en: '$65' },
+        filesInfo: {
+          tr: '110+ Sayfa Tam Kapsamlı PDF Eğitim & Mevzuat Seti',
+          de: '110+ Seiten Komplettes Schulungs- & Rechts-Bundle',
+          en: '110+ Page Complete Export & Legislation PDF Bundle'
+        }
+      }
+    };
+
+    const translations = {
+      tr: {
+        brandTitle: 'Roza Dış Ticaret',
+        brandSub: 'Danışmanlığı',
+        'nav.services': 'Hizmetler',
+        'nav.packages': 'Eğitim Paketleri',
+        'nav.scope': 'Çalışma Kapsamı',
+        'nav.templates': 'Evrak Şablonları (PDF)',
+        'nav.about': 'Hakkımda',
+        'nav.contact': 'İletişim',
+        'nav.cta': 'WhatsApp İletişim',
+        'hero.badge': 'TR • DE • EN | Stratejik İhracat & Dış Ticaret Danışmanlığı',
+        'hero.title': 'Küresel Pazarlara Açılmanız İçin Stratejik İhracat Yol Haritası',
+        'hero.subtitle': '2018’den bu yana saha ve üretim tecrübesi, uluslararası ticaret akademik uzmanlığı ve anadil seviyesinde Almanca avantajıyla; firmalara ve girişimcilere pazar araştırması, müşteri bulma, eğitim ve mevzuat rehberliği sunuyorum.',
+        'hero.ctaPrimary': 'Ücretsiz Ön Görüşme Planla',
+        'hero.ctaSecondary': 'Eğitim Paketlerini İncele',
+        'hero.stat1': 'Saha & Fabrika Deneyimi',
+        'hero.stat2': 'Anadil Seviyesinde Almanca',
+        'hero.stat3': 'Strateji & Rehberlik Odaklı',
+        'hero.cardHeader': 'Danışmanlık Odağımız',
+        'hero.point1': 'İhracat hazırlık analizi ve kurumsal süreç kurgusu',
+        'hero.point2': 'Almanya (DACH) ve Avrupa başta olmak üzere hedef pazar & alıcı tespiti',
+        'hero.point3': 'Uygulamalı dış ticaret eğitimleri ve mevzuat rehberliği',
+        'hero.point4': 'Hazır dış ticaret evrak şablonları (PDF formatında anında indirme)',
+        'hero.cardNote': '* Gümrükleme, banka işlemleri ve nakliye/lojistik gibi operasyonel yürütme süreçleri yerine; firmanızın kendi ihracat kasını inşa etmesini sağlayan stratejik rehberlik sunulur.',
+        'services.eyebrow': 'Uzmanlık Alanlarımız',
+        'services.title': 'Dış Ticaret & İhracat Danışmanlığı Hizmetleri',
+        'services.subtitle': 'İhracata ilk kez başlayacak girişimcilerden mevcut yurt dışı satışlarını büyütmek isteyen üretici firmalara kadar uçtan uca bilgi ve strateji desteği.',
+        's1.title': 'Süreç Analizi ve Rehberlik',
+        's1.desc': 'Firmanızın mevcut ürün, fiyatlandırma ve organizasyon yapısını analiz ederek ihracata hazırlık seviyesini belirliyor ve adım adım uygulama rehberliği sunuyoruz.',
+        's2.title': 'Kişiye ve Firmaya Özel Yol Haritası',
+        's2.desc': 'Her sektörün dinamikleri farklıdır. Ürün grubunuza, bütçenize ve hedeflerinize özel kısa, orta ve uzun vadeli ihracat aksiyon planı oluşturuyoruz.',
+        's3.title': 'Dış Ticaret Eğitimleri',
+        's3.desc': 'Firma ekiplerine ve bireysel katılımcılara yönelik; teslim şekilleri (Incoterms), ödeme yöntemleri, teklif hazırlama ve ihracat terminolojisi üzerine pratik eğitimler.',
+        's4.title': 'Pazar Araştırması',
+        's4.desc': 'GTİP bazlı ithalat-ihracat verileri, rakip fiyat analizleri ve özellikle Almanya & Avrupa pazar dinamikleri doğrultusunda en verimli hedef ülkeleri tespit ediyoruz.',
+        's5.title': 'Müşteri Bulma ve Hedef Alıcı Tespiti',
+        's5.desc': 'Hedef ülkelerdeki ithalatçı, toptancı ve distribütör firmaların listelenmesi, karar verici iletişimi ve Almanca/İngilizce profesyonel ilk temas kurgusu.',
+        's6.title': 'Evrak Şablonları (PDF İndirme)',
+        's6.desc': 'Proforma fatura, ihracat teklif formu ve ihracata hazırlık kontrol listesi gibi temel ticari doküman şablonlarını sayfamızdan ücretsiz PDF olarak indirebilirsiniz.',
+        's7.title': 'Dış Ticaret Mevzuatı Danışmanlığı',
+        's7.desc': 'İhracat ve ithalat süreçlerindeki temel mevzuat kuralları, menşe kuralları (EUR.1, ATR), ürün standartları ve ticari sözleşme maddeleri konusunda güncel bilgi ve yönlendirme sağlıyoruz.',
+        'pkg.eyebrow': 'Dijital Eğitim & Rehber Setleri',
+        'pkg.title': 'Dış Ticaret Eğitim Paketleri',
+        'pkg.subtitle': '2018’den bu yana saha ve üretim tecrübesiyle hazırlanan kapsamlı PDF eğitim rehberlerini, kontrol listelerini ve hazır iletişim kütüphanelerini satın alarak cihazınıza hemen indirebilirsiniz.',
+        'pkg.oneTime': '/ Tek Seferlik Dijital İndirme',
+        'pkg.modulesTitle': 'Paket İçeriği & Modüller:',
+        'pkg.buyBtn': 'Satın Al ve İndir',
+        'pkg.previewBtn': 'İçeriği İncele',
+        'pkg1.badge': 'Başlangıç Seviyesi',
+        'pkg1.title': 'İhracata Başlangıç & Yol Haritası Paketi',
+        'pkg1.desc': 'İhracata sıfırdan başlamak isteyen girişimciler ve KOBİ’ler için adım adım temel kavramlar, hazırlık süreci ve kontrol listeleri.',
+        'pkg1.f1': 'Adım adım ihracata hazırlık ve kurumsal süreç akışı',
+        'pkg1.f2': 'GTİP (HS Code) belirleme ve ürün sınıflandırma rehberi',
+        'pkg1.f3': 'Incoterms 2020 teslim şekilleri karşılaştırma tablosu',
+        'pkg1.f4': 'İlk ihracat kontrol listesi ve temel evrak rehberi',
+        'pkg1.m1': '• Modül 1: İhracat Departmanı Kurulumu & Ön Hazırlık',
+        'pkg1.m2': '• Modül 2: GTİP Tespiti ve Gümrük Tarife Mantığı',
+        'pkg1.m3': '• Modül 3: EXW, FOB, CIF, DAP Teslim Şekilleri Rehberi',
+        'pkg1.m4': '• Ek: Düzenlenebilir İhracat Hazırlık Çizelgesi (PDF)',
+        'pkg2.badge': 'En Çok Tercih Edilen',
+        'pkg2.title': 'Yurt Dışı Pazar Araştırması & Müşteri Bulma Rehberi',
+        'pkg2.desc': 'Almanya ve Avrupa başta olmak üzere doğru hedef pazarları belirleme, B2B alıcılara ulaşma ve profesyonel teklif sunma rehberi.',
+        'pkg2.f1': 'Hedef ülke ve pazar analizi yöntemleri (TradeMap & veri kaynakları)',
+        'pkg2.f2': 'B2B ithalatçı, toptancı ve distribütör bulma kanalları',
+        'pkg2.f3': 'TR / EN / DE soğuk e-posta ve LinkedIn mesaj şablon kütüphanesi',
+        'pkg2.f4': 'İhracat fiyatlandırma, kâr marjı ve teklif sunum stratejisi',
+        'pkg2.m1': '• Modül 1: Veri Odaklı Hedef Pazar Seçimi & Rakip Analizi',
+        'pkg2.m2': '• Modül 2: Almanya (DACH) & AB Pazarında Alıcı Bulma Taktikleri',
+        'pkg2.m3': '• Modül 3: 15+ Hazır B2B Tanıtım & Takip Mesajı (TR/DE/EN)',
+        'pkg2.m4': '• Modül 4: Uluslararası Fiyatlandırma & Numune Yönetimi',
+        'pkg3.badge': 'Profesyonel Set',
+        'pkg3.title': 'Kapsamlı Dış Ticaret Uzmanlık & Mevzuat Paketi',
+        'pkg3.desc': 'Tüm eğitim modüllerini, ödeme yöntemlerini, mevzuat kurallarını ve gerçek saha vaka analizlerini içeren tam kapsamlı uzmanlık arşivi.',
+        'pkg3.f1': 'Paket 1 ve Paket 2’deki tüm eğitim modülleri ve şablonlar',
+        'pkg3.f2': 'Uluslararası ödeme şekilleri (Akreditif, Vesaik Mukabili, Peşin)',
+        'pkg3.f3': 'Dış ticaret mevzuatı özeti, menşe kuralları (EUR.1, A.TR)',
+        'pkg3.f4': 'Ticari risk yönetimi ve gerçek saha vaka analizleri',
+        'pkg3.m1': '• Tüm Başlangıç & Pazar Araştırması Modülleri (Dahil)',
+        'pkg3.m2': '• Modül 5: Akreditif (L/C) ve Güvenli Tahsilat Rehberi',
+        'pkg3.m3': '• Modül 6: İhracat Mevzuatı, Menşe & Sözleşme Maddeleri',
+        'pkg3.m4': '• Modül 7: Üretici Firmalar İçin Vaka Analizleri & Sözlük',
+        'modal.secureTag': 'Güvenli Dijital Teslimat',
+        'modal.instantAccess': '✓ Ödeme sonrası anında PDF indirme erişimi',
+        'modal.nameLabel': 'Ad Soyad *',
+        'modal.emailLabel': 'E-Posta Adresi *',
+        'modal.companyLabel': 'Telefon / Firma Adı (Opsiyonel)',
+        'modal.payMethodTitle': 'Ödeme Yöntemi Seçin',
+        'modal.tabOnline': 'Online Kart (Shopier / İyzico)',
+        'modal.tabTransfer': 'Havale / EFT & WhatsApp',
+        'modal.onlineDesc': 'Kredi veya banka kartınızla 256-bit SSL korumalı Shopier / İyzico ödeme sayfası üzerinden güvenle ödeme yapabilirsiniz.',
+        'modal.openGatewayBtn': 'Ödeme Sayfasına Git (Shopier)',
+        'modal.demoUnlockBtn': 'Ödemeyi Onayla & İndir (Demo)',
+        'modal.transferDesc': 'Havale/EFT ile ödeme yapmak veya IBAN bilgisi almak için sipariş özetinizi doğrudan WhatsApp hattımıza iletebilirsiniz.',
+        'modal.waOrderBtn': 'WhatsApp ile Sipariş & IBAN İste',
+        'modal.successTitle': 'Eğitim Paketiniz Hazır!',
+        'modal.receiptCodeLabel': 'Erişim / Sipariş Kodu:',
+        'modal.receiptBuyerLabel': 'Katılımcı:',
+        'modal.receiptPkgLabel': 'Paket:',
+        'modal.downloadNowBtn': 'Eğitim Paketini İndir (PDF)',
+        'modal.closeBtn': 'Kapat',
+        'scope.title': 'Çalışma Kapsamı ve Hizmet Sınırları Hakkında Bilgilendirme',
+        'scope.text': 'Roza Dış Ticaret Danışmanlığı; yalnızca stratejik danışmanlık, pazar araştırması, müşteri bulma, eğitim, mevzuat rehberliği ve yol haritası oluşturma alanlarında hizmet vermektedir. Gümrükleme, banka işlemleri ve lojistik/nakliye gibi fiziksel veya operasyonel yürütme süreçleri hizmet kapsamımızda yer almamaktadır. Bu operasyonel adımlarda firmanızın kendi ilgili birimleri veya yetkili çözüm ortaklarıyla ilerlemesi için doğru bilgi altyapısı sağlanır.',
+        'templates.eyebrow': 'Ücretsiz Kaynak Merkezi',
+        'templates.title': 'Dış Ticaret Evrak Şablonları (PDF İndir)',
+        'templates.subtitle': 'İhracat süreçlerinizde hemen kullanabileceğiniz standart doküman şablonlarını tek tıkla PDF formatında cihazınıza indirebilirsiniz.',
+        'templates.downloadBtn': 'PDF Olarak İndir',
+        'pdf1.title': 'Proforma Fatura Şablonu',
+        'pdf1.desc': 'Uluslararası ticarette alıcıya sunulacak ürün, birim fiyat, Incoterms teslim şekli ve ödeme koşullarını içeren standart Proforma Invoice taslağı.',
+        'pdf2.title': 'İhracat Teklif & Fiyatlandırma Formu',
+        'pdf2.desc': 'EXW, FOB, CIF teslim şekillerine göre maliyet kalemlerini ve geçerlilik süresini düzenli sunmanızı sağlayan kurumsal teklif şablonu.',
+        'pdf3.title': 'İhracata Hazırlık Kontrol Listesi',
+        'pdf3.desc': 'GTİP tespitinden katalog hazırlığına, sertifikasyondan hedef pazar seçimine kadar ihracat öncesi 12 adımlık kontrol listesi.',
+        'pdf4.title': 'Yurt Dışı Alıcı İlk İletişim Şablonu',
+        'pdf4.desc': 'Potansiyel yabancı alıcılara ve distribütörlere gönderilecek profesyonel tanıtım e-postası ve takip mesajı örneği.',
+        'about.eyebrow': 'Hakkımda & Uzmanlık Geçmişi',
+        'about.title': 'Akademik Altyapı ve Üretim Sahasından Gelen Dış Ticaret Deneyimi',
+        'about.photoCaption': 'Kurucu & Dış Ticaret Danışmanı<br/>(Profil fotoğrafınızı buraya ekleyebilirsiniz)',
+        'about.p1': 'Almanya doğumluyum ve anadili seviyesinde Almanca biliyorum. Lisans eğitimimi İşletme alanında tamamladıktan sonra, uzmanlığımı derinleştirmek amacıyla Uluslararası Ticaret alanında yüksek lisans yaptım ve kapsamlı Dış Ticaret Uzmanlık Eğitimi aldım.',
+        'about.p2': '2018 yılından bu yana farklı sektörlerde faaliyet gösteren çeşitli firma ve üretim fabrikalarında dış ticaret uzmanı ve danışmanı olarak aktif görev aldım. Hem Avrupa iş kültürünü yakından tanımam hem de Türkiye’deki üretim dinamiklerine hakim olmam sayesinde, firmalara teoriden uzak, doğrudan uygulanabilir ve sonuç odaklı ihracat rehberliği sunuyorum.',
+        'about.cred1Label': 'Eğitim & Akademi',
+        'about.cred1Val': 'İşletme Lisans & Uluslararası Ticaret Yüksek Lisans',
+        'about.cred2Label': 'Sertifikasyon',
+        'about.cred2Val': 'Dış Ticaret Uzmanlık Eğitimi',
+        'about.cred3Label': 'Saha Tecrübesi',
+        'about.cred3Val': '2018\'den Beri Firma & Fabrika Deneyimi',
+        'about.cred4Label': 'Dil Yetkinliği',
+        'about.cred4Val': 'Anadil Seviyesinde Almanca, Türkçe, İngilizce',
+        'contact.eyebrow': 'İletişime Geçin',
+        'contact.title': 'İhracat Yolculuğunuzu Birlikte Planlayalım',
+        'contact.subtitle': 'Süreç analizi, pazar araştırması, müşteri bulma veya dış ticaret eğitimleri hakkında ön görüşme talep etmek için doğrudan WhatsApp, Instagram veya e-posta üzerinden ulaşabilirsiniz.',
+        'form.title': 'Hızlı Danışmanlık Talebi Oluşturun',
+        'form.subtitle': 'Bilgilerinizi doldurun, mesajınızı otomatik hazırlayıp tek tıkla WhatsApp veya E-posta ile gönderin.',
+        'form.nameLabel': 'Ad Soyad / Firma Adı *',
+        'form.serviceLabel': 'İlgilendiğiniz Hizmet',
+        'form.productLabel': 'Ürün Grubu & Hedef Ülke',
+        'form.msgLabel': 'Kısa Notunuz *',
+        'form.sendWa': 'WhatsApp ile Gönder',
+        'form.sendMail': 'E-Posta ile Gönder',
+        'footer.copy': '© 2026 Roza Dış Ticaret Danışmanlığı. Tüm hakları saklıdır. (TR • DE • EN)',
+        'toast.pdfReady': 'PDF şablonunuz başarıyla oluşturuldu ve indirildi.',
+        'toast.fillRequired': 'Lütfen Ad Soyad/Firma ve Kısa Not alanlarını doldurunuz.',
+        'toast.checkoutFillRequired': 'Lütfen Ad Soyad ve E-Posta alanlarını doldurunuz.',
+        'toast.shopierPlaceholder': 'Shopier ürün bağlantınız henüz tanımlanmadı; doğrudan WhatsApp sipariş ekranına yönlendiriliyorsunuz.',
+        'toast.pkgDownloaded': 'Satın aldığınız eğitim paketi PDF olarak indirildi!'
+      },
+
+      de: {
+        brandTitle: 'Roza Außenhandels-',
+        brandSub: 'beratung',
+        'nav.services': 'Leistungen',
+        'nav.packages': 'Schulungspakete',
+        'nav.scope': 'Leistungsumfang',
+        'nav.templates': 'PDF-Vorlagen',
+        'nav.about': 'Über Mich',
+        'nav.contact': 'Kontakt',
+        'nav.cta': 'WhatsApp Kontakt',
+        'hero.badge': 'DE • TR • EN | Strategische Export- & Außenhandelsberatung',
+        'hero.title': 'Ihr Strategischer Fahrplan für den Erfolgreichen Eintritt in Globale Märkte',
+        'hero.subtitle': 'Mit praktischer Industrie- und Produktionserfahrung seit 2018, einem Master-Abschluss in Internationalem Handel und Deutsch auf Muttersprachniveau unterstütze ich Unternehmen bei Marktforschung, Kundengewinnung, Schulungen und Außenhandelsrecht.',
+        'hero.ctaPrimary': 'Kostenloses Erstgespräch Vereinbaren',
+        'hero.ctaSecondary': 'Schulungspakete Entdecken',
+        'hero.stat1': 'Industrie- & Praxiserfahrung',
+        'hero.stat2': 'Deutsch auf Muttersprachniveau',
+        'hero.stat3': 'Fokus auf Strategie & Beratung',
+        'hero.cardHeader': 'Unsere Beratungsschwerpunkte',
+        'hero.point1': 'Export-Readiness-Analyse und strukturierte Prozessbegleitung',
+        'hero.point2': 'Zielmarkt- & Käuferakquise mit Fokus auf DACH, Europa und globale Märkte',
+        'hero.point3': 'Praxisnahe Außenhandelsschulungen und Beratung zu Vorschriften',
+        'hero.point4': 'Sofort nutzbare Export-Dokumentenvorlagen als kostenloser PDF-Download',
+        'hero.cardNote': '* Hinweis: Operative Abwicklungen wie Zollabfertigung, Banktransaktionen oder Spedition/Logistik sind nicht Teil unserer Leistungen. Wir bauen Ihre interne Exportkompetenz strategisch auf.',
+        'services.eyebrow': 'Kompetenzfelder',
+        'services.title': 'Leistungen der Außenhandels- & Exportberatung',
+        'services.subtitle': 'Von Export-Einsteigern bis hin zu etablierten Produktionsbetrieben – maßgeschneiderte Strategie-, Recherche- und Wissensvermittlung.',
+        's1.title': 'Prozessanalyse & Beratung',
+        's1.desc': 'Analyse Ihrer aktuellen Produkt-, Preis- und Unternehmensstruktur zur Bewertung Ihrer Exportbereitschaft sowie schrittweise strategische Begleitung.',
+        's2.title': 'Individueller Export-Fahrplan',
+        's2.desc': 'Jede Branche hat eigene Dynamiken. Wir entwickeln einen maßgeschneiderten kurz-, mittel- und langfristigen Aktionsplan für Ihr Unternehmen.',
+        's3.title': 'Außenhandelsschulungen',
+        's3.desc': 'Praxisorientierte Trainings für Unternehmensteams und Einzelpersonen zu Incoterms, Zahlungsbedingungen, Angebotserstellung und Exportabläufen.',
+        's4.title': 'Marktforschung',
+        's4.desc': 'Analyse von Zolltarifnummern (HS-Codes), Import-Export-Statistiken, Wettbewerberpreisen und Marktpotenzialen in Deutschland, Europa und weltweit.',
+        's5.title': 'Kundengewinnung & Käuferakquise',
+        's5.desc': 'Identifikation geeigneter Importeure, Großhändler und Distributoren sowie professionelle Erstansprache auf Deutsch und Englisch.',
+        's6.title': 'Dokumentenvorlagen (PDF-Download)',
+        's6.desc': 'Laden Sie standardisierte Vorlagen wie Proforma-Rechnung, Exportangebot und Export-Checkliste direkt als PDF auf unserer Website herunter.',
+        's7.title': 'Außenhandelsrecht & Vorschriften',
+        's7.desc': 'Orientierung und Beratung zu grundlegenden Export-/Importvorschriften, Ursprungsregeln (EUR.1, A.TR), Produktstandards und Vertragsklauseln.',
+        'pkg.eyebrow': 'Digitale Schulungs- & Leitfaden-Sets',
+        'pkg.title': 'Außenhandels-Schulungspakete',
+        'pkg.subtitle': 'Erwerben Sie praxiserprobte PDF-Schulungshandbücher, Checklisten und B2B-Nachrichtenvorlagen basierend auf Industrieerfahrung seit 2018 zum sofortigen Download.',
+        'pkg.oneTime': '/ Einmaliger Digitaler Download',
+        'pkg.modulesTitle': 'Paketinhalt & Module:',
+        'pkg.buyBtn': 'Kaufen & Herunterladen',
+        'pkg.previewBtn': 'Inhalt Ansehen',
+        'pkg1.badge': 'Einsteiger',
+        'pkg1.title': 'Export-Einstieg & Fahrplan-Paket',
+        'pkg1.desc': 'Schritt-für-Schritt-Grundlagen, Vorbereitungsprozesse und Checklisten für Gründer und KMU, die neu in den Export starten.',
+        'pkg1.f1': 'Schrittweise Exportvorbereitung und strukturierter Prozessablauf',
+        'pkg1.f2': 'Leitfaden zur Bestimmung von Zolltarifnummern (HS-Codes)',
+        'pkg1.f3': 'Incoterms 2020 Lieferbedingungen im direkten Vergleich',
+        'pkg1.f4': 'Checkliste für den ersten Export und Basisdokumente',
+        'pkg1.m1': '• Modul 1: Aufbau Exportabteilung & Vorbereitung',
+        'pkg1.m2': '• Modul 2: HS-Code-Ermittlung & Zolltarifsystematik',
+        'pkg1.m3': '• Modul 3: EXW, FOB, CIF, DAP Lieferbedingungen',
+        'pkg1.m4': '• Bonus: Export-Vorbereitungsplan (PDF)',
+        'pkg2.badge': 'Bestseller',
+        'pkg2.title': 'Marktforschung & B2B-Kundengewinnung',
+        'pkg2.desc': 'Zielmärkte in Deutschland und Europa analysieren, B2B-Einkäufer gewinnen und überzeugende Exportangebote erstellen.',
+        'pkg2.f1': 'Zielmarkt- und Datenanalyse (TradeMap & Außenhandelsdaten)',
+        'pkg2.f2': 'Suchkanäle für B2B-Importeure, Großhändler und Distributoren',
+        'pkg2.f3': 'DE / EN / TR Kaltakquise-E-Mail- und LinkedIn-Vorlagen',
+        'pkg2.f4': 'Exportkalkulation, Margenplanung und Angebotsstrategie',
+        'pkg2.m1': '• Modul 1: Datenbasierte Zielmarktauswahl & Wettbewerbsanalyse',
+        'pkg2.m2': '• Modul 2: Käuferakquise in Deutschland (DACH) & EU',
+        'pkg2.m3': '• Modul 3: 15+ B2B-Ansprache- & Follow-up-Vorlagen (DE/EN/TR)',
+        'pkg2.m4': '• Modul 4: Internationale Preisgestaltung & Musterversand',
+        'pkg3.badge': 'Komplett-Paket',
+        'pkg3.title': 'Umfassendes Außenhandels- & Rechtspaket',
+        'pkg3.desc': 'Das vollständige Experten-Bundle inklusive aller Module, Zahlungsarten, Außenhandelsrecht und realer Praxis-Fallstudien.',
+        'pkg3.f1': 'Alle Schulungsmodule und Vorlagen aus Paket 1 und Paket 2',
+        'pkg3.f2': 'Internationale Zahlungsarten (Akkreditiv L/C, Dokumenteninkasso)',
+        'pkg3.f3': 'Außenhandelsrecht, Ursprungsregeln (EUR.1, A.TR)',
+        'pkg3.f4': 'Risikomanagement und reale Industrie-Fallstudien',
+        'pkg3.m1': '• Alle Einsteiger- & Marktforschungsmodule inklusive',
+        'pkg3.m2': '• Modul 5: Akkreditiv (L/C) & Sichere Zahlungsabwicklung',
+        'pkg3.m3': '• Modul 6: Exportrecht, Ursprungsnachweise & Verträge',
+        'pkg3.m4': '• Modul 7: Praxis-Fallstudien & Außenhandelsglossar',
+        'modal.secureTag': 'Sicherer Digitaler Sofort-Download',
+        'modal.instantAccess': '✓ Sofortiger PDF-Download nach Zahlungsbestätigung',
+        'modal.nameLabel': 'Vor- und Nachname *',
+        'modal.emailLabel': 'E-Mail-Adresse *',
+        'modal.companyLabel': 'Telefon / Firmenname (Optional)',
+        'modal.payMethodTitle': 'Zahlungsmethode Wählen',
+        'modal.tabOnline': 'Online-Karte (Shopier / Iyzico)',
+        'modal.tabTransfer': 'Überweisung & WhatsApp',
+        'modal.onlineDesc': 'Bezahlen Sie sicher per Kredit- oder Debitkarte über das SSL-verschlüsselte Zahlungsportal von Shopier / Iyzico.',
+        'modal.openGatewayBtn': 'Zur Zahlungsseite (Shopier)',
+        'modal.demoUnlockBtn': 'Zahlung Bestätigen & Laden (Demo)',
+        'modal.transferDesc': 'Für Banküberweisungen oder IBAN-Daten senden Sie Ihre Bestellübersicht direkt per WhatsApp an unser Team.',
+        'modal.waOrderBtn': 'Per WhatsApp Bestellen & IBAN Anfordern',
+        'modal.successTitle': 'Ihr Schulungspaket ist Bereit!',
+        'modal.receiptCodeLabel': 'Bestell- / Zugangscode:',
+        'modal.receiptBuyerLabel': 'Teilnehmer:',
+        'modal.receiptPkgLabel': 'Paket:',
+        'modal.downloadNowBtn': 'Schulungspaket Herunterladen (PDF)',
+        'modal.closeBtn': 'Schließen',
+        'scope.title': 'Wichtiger Hinweis zum Leistungsumfang',
+        'scope.text': 'Roza Außenhandelsberatung ist ausschließlich auf strategische Beratung, Marktforschung, Kundengewinnung, Schulungen, Rechtsorientierung und individuelle Fahrpläne spezialisiert. Physische oder operative Durchführungen wie Zollabfertigung, Bankabwicklungen sowie Transport- und Logistikorganisation gehören nicht zu unserem Leistungsumfang.',
+        'templates.eyebrow': 'Kostenloses Ressourcen-Center',
+        'templates.title': 'Außenhandels-Dokumentenvorlagen (PDF)',
+        'templates.subtitle': 'Laden Sie praxiserprobte Vorlagen für Ihre Exportprozesse mit einem Klick als PDF-Datei herunter.',
+        'templates.downloadBtn': 'Als PDF Herunterladen',
+        'pdf1.title': 'Proforma-Rechnung Vorlage',
+        'pdf1.desc': 'Standardisierte Proforma-Invoice-Vorlage mit Artikeldaten, Stückpreisen, Incoterms-Lieferbedingungen und Zahlungsmodalitäten.',
+        'pdf2.title': 'Export-Angebots- & Kalkulationsblatt',
+        'pdf2.desc': 'Strukturierte Angebotsvorlage für EXW-, FOB- und CIF-Kalkulationen inklusive Gültigkeitsdauer und Lieferkonditionen.',
+        'pdf3.title': 'Export-Vorbereitungs-Checkliste',
+        'pdf3.desc': '12-Schritte-Checkliste von der HS-Code-Bestimmung über Zertifizierungen bis zur Zielmarktauswahl vor dem ersten Export.',
+        'pdf4.title': 'B2B-Kundenansprache Vorlage',
+        'pdf4.desc': 'Professionelle E-Mail- und Follow-up-Vorlage für die Erstkontaktaufnahme mit internationalen Einkäufern und Distributoren.',
+        'about.eyebrow': 'Über Mich & Qualifikation',
+        'about.title': 'Akademische Exzellenz Verbunden mit Praktischer Produktionserfahrung',
+        'about.photoCaption': 'Gründerin & Außenhandelsberaterin<br/>(Hier können Sie Ihr Profilfoto einfügen)',
+        'about.p1': 'Ich bin in Deutschland geboren und spreche Deutsch auf Muttersprachniveau. Nach meinem Bachelor-Abschluss in Betriebswirtschaftslehre (BWL) habe ich meinen Master in Internationalem Handel absolviert sowie eine zertifizierte Fachausbildung im Außenhandel abgeschlossen.',
+        'about.p2': 'Seit 2018 bin ich als Außenhandelsspezialistin und Beraterin für verschiedene Unternehmen und Produktionsbetriebe tätig. Durch mein tiefes Verständnis der europäischen Geschäftskultur und der Produktionsprozesse biete ich praxisnahe, sofort umsetzbare Exportberatung.',
+        'about.cred1Label': 'Studium & Akademie',
+        'about.cred1Val': 'B.A. Betriebswirtschaft & M.A. Internationaler Handel',
+        'about.cred2Label': 'Zertifizierung',
+        'about.cred2Val': 'Fachausbildung Außenhandel',
+        'about.cred3Label': 'Praxiserfahrung',
+        'about.cred3Val': 'Seit 2018 in Industrie & Produktionsbetrieben',
+        'about.cred4Label': 'Sprachkompetenz',
+        'about.cred4Val': 'Deutsch (Muttersprache), Türkisch, Englisch',
+        'contact.eyebrow': 'Kontakt Aufnehmen',
+        'contact.title': 'Planen Wir Gemeinsam Ihre Exportstrategie',
+        'contact.subtitle': 'Für ein unverbindliches Erstgespräch zu Prozessanalyse, Marktforschung, Kundengewinnung oder Schulungen erreichen Sie mich direkt per WhatsApp, Instagram oder E-Mail.',
+        'form.title': 'Schnellanfrage Senden',
+        'form.subtitle': 'Füllen Sie das Formular aus und senden Sie Ihre Anfrage direkt per WhatsApp oder E-Mail.',
+        'form.nameLabel': 'Name / Firmenname *',
+        'form.serviceLabel': 'Gewünschte Leistung',
+        'form.productLabel': 'Produktgruppe & Zielmarkt',
+        'form.msgLabel': 'Ihre Nachricht *',
+        'form.sendWa': 'Per WhatsApp Senden',
+        'form.sendMail': 'Per E-Mail Senden',
+        'footer.copy': '© 2026 Roza Außenhandelsberatung. Alle Rechte vorbehalten. (TR • DE • EN)',
+        'toast.pdfReady': 'Ihre PDF-Vorlage wurde erfolgreich erstellt und heruntergeladen.',
+        'toast.fillRequired': 'Bitte füllen Sie Name/Firma und Ihre Nachricht aus.',
+        'toast.checkoutFillRequired': 'Bitte geben Sie Ihren Namen und Ihre E-Mail-Adresse ein.',
+        'toast.shopierPlaceholder': 'Shopier-Link ist noch nicht hinterlegt; Weiterleitung zur WhatsApp-Bestellung.',
+        'toast.pkgDownloaded': 'Ihr gekauftes Schulungspaket wurde als PDF heruntergeladen!'
+      },
+
+      en: {
+        brandTitle: 'Roza Foreign Trade',
+        brandSub: 'Consultancy',
+        'nav.services': 'Services',
+        'nav.packages': 'Training Packages',
+        'nav.scope': 'Scope of Work',
+        'nav.templates': 'PDF Templates',
+        'nav.about': 'About',
+        'nav.contact': 'Contact',
+        'nav.cta': 'WhatsApp Contact',
+        'hero.badge': 'EN • DE • TR | Strategic Export & Foreign Trade Consultancy',
+        'hero.title': 'Your Strategic Export Roadmap to Expand Into Global Markets',
+        'hero.subtitle': 'Backed by hands-on factory and corporate experience since 2018, a Master’s degree in International Trade, and native-level German fluency, I empower companies and entrepreneurs with market research, buyer sourcing, training, and trade compliance guidance.',
+        'hero.ctaPrimary': 'Book a Free Discovery Call',
+        'hero.ctaSecondary': 'Explore Training Packages',
+        'hero.stat1': 'Industry & Factory Experience',
+        'hero.stat2': 'Native-Level German Fluency',
+        'hero.stat3': 'Strategy & Guidance Focused',
+        'hero.cardHeader': 'Consulting Focus Areas',
+        'hero.point1': 'Export readiness assessment and structured process guidance',
+        'hero.point2': 'Target market research & B2B buyer sourcing (DACH, Europe & Global)',
+        'hero.point3': 'Practical foreign trade trainings and regulatory guidance',
+        'hero.point4': 'Ready-to-use export document templates (Instant PDF download)',
+        'hero.cardNote': '* Note: Operational execution such as customs clearance, banking transactions, and freight/logistics are excluded. We build your internal strategic export capabilities.',
+        'services.eyebrow': 'Areas of Expertise',
+        'services.title': 'Foreign Trade & Export Consultancy Services',
+        'services.subtitle': 'End-to-end strategic knowledge and guidance for first-time exporters as well as established manufacturers scaling international sales.',
+        's1.title': 'Process Analysis & Guidance',
+        's1.desc': 'Evaluating your current product portfolio, pricing structure, and organizational readiness to build a step-by-step export execution framework.',
+        's2.title': 'Customized Export Roadmap',
+        's2.desc': 'Every industry has unique dynamics. We design a tailored short-, medium-, and long-term export action plan aligned with your goals and budget.',
+        's3.title': 'Foreign Trade Trainings',
+        's3.desc': 'Practical workshops for corporate teams and individuals covering Incoterms, payment methods, export pricing, and international trade terminology.',
+        's4.title': 'Market Research',
+        's4.desc': 'HS-code based import/export data analysis, competitor benchmarking, and market entry insights with deep expertise in Germany and European markets.',
+        's5.title': 'B2B Lead Generation & Buyer Sourcing',
+        's5.desc': 'Identifying qualified importers, wholesalers, and distributors in target markets, paired with professional outreach in German and English.',
+        's6.title': 'Document Templates (PDF Download)',
+        's6.desc': 'Download essential standardized export templates—such as Proforma Invoices, Export Quotation Sheets, and Checklists—directly in PDF format.',
+        's7.title': 'Foreign Trade Legislation & Compliance',
+        's7.desc': 'Up-to-date guidance on export/import regulations, rules of origin (EUR.1, A.TR), product standards, and international sales contract terms.',
+        'pkg.eyebrow': 'Digital Training & Guidebook Bundles',
+        'pkg.title': 'Foreign Trade Training Packages',
+        'pkg.subtitle': 'Purchase and immediately download comprehensive PDF training handbooks, checklists, and B2B outreach libraries crafted from real factory and export experience since 2018.',
+        'pkg.oneTime': '/ One-Time Digital Download',
+        'pkg.modulesTitle': 'Package Contents & Modules:',
+        'pkg.buyBtn': 'Buy & Download',
+        'pkg.previewBtn': 'Preview Curriculum',
+        'pkg1.badge': 'Starter Level',
+        'pkg1.title': 'Export Starter & Roadmap Package',
+        'pkg1.desc': 'Step-by-step fundamentals, readiness framework, and checklists for entrepreneurs and SMEs starting exports from scratch.',
+        'pkg1.f1': 'Step-by-step export readiness and corporate workflow',
+        'pkg1.f2': 'HS Code (Tariff) classification guide',
+        'pkg1.f3': 'Incoterms 2020 delivery terms comparison chart',
+        'pkg1.f4': 'First-export checklist and core documentation guide',
+        'pkg1.m1': '• Module 1: Setting Up Export Operations & Preparation',
+        'pkg1.m2': '• Module 2: HS Code Identification & Customs Tariff Logic',
+        'pkg1.m3': '• Module 3: EXW, FOB, CIF, DAP Delivery Terms Guide',
+        'pkg1.m4': '• Bonus: Editable Export Readiness Planner (PDF)',
+        'pkg2.badge': 'Bestseller',
+        'pkg2.title': 'International Market Research & Buyer Sourcing Guide',
+        'pkg2.desc': 'Identify profitable target markets in Germany and Europe, reach verified B2B buyers, and structure winning export offers.',
+        'pkg2.f1': 'Target country & market analysis methods (TradeMap & data tools)',
+        'pkg2.f2': 'Channels for finding B2B importers, wholesalers, and distributors',
+        'pkg2.f3': 'EN / DE / TR cold email and LinkedIn outreach template library',
+        'pkg2.f4': 'Export pricing, profit margin, and quotation strategy',
+        'pkg2.m1': '• Module 1: Data-Driven Target Market Selection & Benchmarking',
+        'pkg2.m2': '• Module 2: Buyer Sourcing Tactics for Germany (DACH) & EU',
+        'pkg2.m3': '• Module 3: 15+ B2B Intro & Follow-Up Templates (EN/DE/TR)',
+        'pkg2.m4': '• Module 4: International Pricing & Sample Management',
+        'pkg3.badge': 'Complete Bundle',
+        'pkg3.title': 'Comprehensive Foreign Trade Specialist & Legislation Bundle',
+        'pkg3.desc': 'Full executive archive covering all training modules, international payment methods, trade regulations, and real industry case studies.',
+        'pkg3.f1': 'All training modules and templates from Package 1 & Package 2',
+        'pkg3.f2': 'International payment methods (Letter of Credit, CAD, Advance)',
+        'pkg3.f3': 'Foreign trade legislation summary & rules of origin (EUR.1, A.TR)',
+        'pkg3.f4': 'Commercial risk management and real manufacturing case studies',
+        'pkg3.m1': '• All Starter & Market Research Modules Included',
+        'pkg3.m2': '• Module 5: Letter of Credit (L/C) & Secure Collection Guide',
+        'pkg3.m3': '• Module 6: Export Legislation, Origin & Contract Clauses',
+        'pkg3.m4': '• Module 7: Manufacturer Case Studies & Trade Glossary',
+        'modal.secureTag': 'Secure Digital Instant Delivery',
+        'modal.instantAccess': '✓ Immediate PDF download access upon payment',
+        'modal.nameLabel': 'Full Name *',
+        'modal.emailLabel': 'Email Address *',
+        'modal.companyLabel': 'Phone / Company Name (Optional)',
+        'modal.payMethodTitle': 'Select Payment Method',
+        'modal.tabOnline': 'Online Card (Shopier / Iyzico)',
+        'modal.tabTransfer': 'Bank Transfer & WhatsApp',
+        'modal.onlineDesc': 'Pay securely by credit or debit card via our 256-bit SSL-encrypted Shopier / Iyzico checkout page.',
+        'modal.openGatewayBtn': 'Proceed to Payment (Shopier)',
+        'modal.demoUnlockBtn': 'Confirm Payment & Download (Demo)',
+        'modal.transferDesc': 'To pay via bank transfer/IBAN, send your order summary directly to our WhatsApp line for instant confirmation.',
+        'modal.waOrderBtn': 'Order & Request IBAN via WhatsApp',
+        'modal.successTitle': 'Your Training Package is Ready!',
+        'modal.receiptCodeLabel': 'Access / Order Code:',
+        'modal.receiptBuyerLabel': 'Participant:',
+        'modal.receiptPkgLabel': 'Package:',
+        'modal.downloadNowBtn': 'Download Training Package (PDF)',
+        'modal.closeBtn': 'Close',
+        'scope.title': 'Clear Scope of Work & Service Boundaries',
+        'scope.text': 'Roza Foreign Trade Consultancy exclusively provides strategic consulting, market research, buyer sourcing, training, regulatory guidance, and customized export roadmaps. Physical or operational execution—including customs clearance, banking operations, and logistics/freight forwarding—is not part of our services.',
+        'templates.eyebrow': 'Free Resource Center',
+        'templates.title': 'Export Document Templates (PDF Download)',
+        'templates.subtitle': 'Download ready-to-use international trade templates in clean PDF format with a single click.',
+        'templates.downloadBtn': 'Download as PDF',
+        'pdf1.title': 'Proforma Invoice Template',
+        'pdf1.desc': 'Standardized Proforma Invoice layout detailing product specs, unit pricing, Incoterms delivery terms, and payment conditions.',
+        'pdf2.title': 'Export Quotation & Pricing Sheet',
+        'pdf2.desc': 'Corporate quotation form structured for EXW, FOB, and CIF pricing breakdowns, validity dates, and lead times.',
+        'pdf3.title': 'Export Readiness Checklist',
+        'pdf3.desc': '12-step pre-export checklist covering HS code classification, certifications, pricing, and target market validation.',
+        'pdf4.title': 'B2B Buyer Outreach Template',
+        'pdf4.desc': 'Professional introductory email and follow-up message framework for reaching international buyers and distributors.',
+        'about.eyebrow': 'About & Credentials',
+        'about.title': 'Academic Excellence Combined with Hands-On Manufacturing Experience',
+        'about.photoCaption': 'Founder & Foreign Trade Consultant<br/>(You can place your profile photo here)',
+        'about.p1': 'Born in Germany with native-level German fluency, I earned my Bachelor’s degree in Business Administration followed by a Master’s degree in International Trade, alongside specialized Foreign Trade certification.',
+        'about.p2': 'Since 2018, I have worked actively as a Foreign Trade Specialist and Consultant across diverse companies and manufacturing plants. Bridging European business culture with hands-on production realities, I provide actionable, results-driven export guidance.',
+        'about.cred1Label': 'Education',
+        'about.cred1Val': 'B.A. Business Admin & M.A. International Trade',
+        'about.cred2Label': 'Certification',
+        'about.cred2Val': 'Certified Foreign Trade Specialist Training',
+        'about.cred3Label': 'Industry Track Record',
+        'about.cred3Val': 'Active in Companies & Factories Since 2018',
+        'about.cred4Label': 'Languages',
+        'about.cred4Val': 'Native-Level German, Turkish, English',
+        'contact.eyebrow': 'Get in Touch',
+        'contact.title': 'Let’s Plan Your Export Growth Together',
+        'contact.subtitle': 'Reach out via WhatsApp, Instagram, or email to schedule an introductory consultation on process analysis, market research, buyer sourcing, or training.',
+        'form.title': 'Quick Consultation Request',
+        'form.subtitle': 'Fill in your details to generate a pre-formatted inquiry and send it directly via WhatsApp or Email.',
+        'form.nameLabel': 'Full Name / Company Name *',
+        'form.serviceLabel': 'Service of Interest',
+        'form.productLabel': 'Product Group & Target Country',
+        'form.msgLabel': 'Brief Note *',
+        'form.sendWa': 'Send via WhatsApp',
+        'form.sendMail': 'Send via Email',
+        'footer.copy': '© 2026 Roza Foreign Trade Consultancy. All rights reserved. (TR • DE • EN)',
+        'toast.pdfReady': 'Your PDF template has been generated and downloaded.',
+        'toast.fillRequired': 'Please fill in your Name/Company and Brief Note.',
+        'toast.checkoutFillRequired': 'Please fill in your Full Name and Email Address.',
+        'toast.shopierPlaceholder': 'Shopier link not configured yet; redirecting to WhatsApp order flow.',
+        'toast.pkgDownloaded': 'Your purchased training package has been downloaded as PDF!'
+      }
+    };
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update active button state
+      ['tr', 'de', 'en'].forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      const dict = translations[lang];
+      document.getElementById('nav-brand-title').textContent = dict.brandTitle;
+      document.getElementById('nav-brand-sub').textContent = dict.brandSub;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'about.photoCaption') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      // Update Training Package dynamic prices
+      document.getElementById('price-starter').textContent = TRAINING_PACKAGES.starter.prices[lang];
+      document.getElementById('price-market').textContent = TRAINING_PACKAGES.market.prices[lang];
+      document.getElementById('price-complete').textContent = TRAINING_PACKAGES.complete.prices[lang];
+    }
+
+    // Toggle curriculum preview on package cards
+    function toggleCurriculum(pkgKey) {
+      const panel = document.getElementById(`curriculum-${pkgKey}`);
+      if (panel) {
+        panel.classList.toggle('hidden');
+      }
+    }
+
+    // Open Paid Training Package Checkout Modal
+    function openCheckoutModal(pkgKey) {
+      selectedPackageKey = pkgKey;
+      const dict = translations[currentLang];
+      const pkgMeta = TRAINING_PACKAGES[pkgKey];
+
+      const titleKey = pkgKey === 'starter' ? 'pkg1.title' : pkgKey === 'market' ? 'pkg2.title' : 'pkg3.title';
+      document.getElementById('modal-pkg-title').textContent = dict[titleKey];
+      document.getElementById('modal-pkg-price').textContent = pkgMeta.prices[currentLang];
+      document.getElementById('modal-pkg-files').textContent = pkgMeta.filesInfo[currentLang];
+
+      // Reset modal to step 1
+      document.getElementById('checkout-step-form').classList.remove('hidden');
+      document.getElementById('checkout-step-unlocked').classList.add('hidden');
+      selectPaymentTab('online');
+
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function selectPaymentTab(tab) {
+      const tabOnline = document.getElementById('pay-tab-online');
+      const tabTransfer = document.getElementById('pay-tab-transfer');
+      const panelOnline = document.getElementById('pay-panel-online');
+      const panelTransfer = document.getElementById('pay-panel-transfer');
+
+      if (tab === 'online') {
+        tabOnline.className = 'rounded-xl border-2 border-navy-900 bg-navy-900/5 px-3 py-2.5 text-xs font-bold text-navy-900 transition';
+        tabTransfer.className = 'rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition';
+        panelOnline.classList.remove('hidden');
+        panelTransfer.classList.add('hidden');
+      } else {
+        tabTransfer.className = 'rounded-xl border-2 border-navy-900 bg-navy-900/5 px-3 py-2.5 text-xs font-bold text-navy-900 transition';
+        tabOnline.className = 'rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition';
+        panelTransfer.classList.remove('hidden');
+        panelOnline.classList.add('hidden');
+      }
+    }
+
+    function validateCheckoutBuyer() {
+      const name = document.getElementById('co-name').value.trim();
+      const email = document.getElementById('co-email').value.trim();
+      if (!name || !email) {
+        showToast(translations[currentLang]['toast.checkoutFillRequired']);
+        return null;
+      }
+      return {
+        name,
+        email,
+        company: document.getElementById('co-company').value.trim()
+      };
+    }
+
+    function proceedExternalPayment() {
+      const buyer = validateCheckoutBuyer();
+      if (!buyer) return;
+
+      const link = PAYMENT_LINKS[selectedPackageKey];
+      if (link && link.startsWith('http')) {
+        window.open(link, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(translations[currentLang]['toast.shopierPlaceholder']);
+        sendTransferWhatsApp();
+      }
+    }
+
+    function sendTransferWhatsApp() {
+      const buyer = validateCheckoutBuyer();
+      if (!buyer) return;
+
+      const dict = translations[currentLang];
+      const titleKey = selectedPackageKey === 'starter' ? 'pkg1.title' : selectedPackageKey === 'market' ? 'pkg2.title' : 'pkg3.title';
+      const pkgTitle = dict[titleKey];
+      const price = TRAINING_PACKAGES[selectedPackageKey].prices[currentLang];
+
+      const msg =
+        `Merhaba Roza Dış Ticaret Danışmanlığı,\n\n` +
+        `Eğitim paketi satın almak istiyorum:\n` +
+        `• Paket: ${pkgTitle} (${price})\n` +
+        `• Ad Soyad: ${buyer.name}\n` +
+        `• E-Posta: ${buyer.email}\n` +
+        (buyer.company ? `• Telefon/Firma: ${buyer.company}\n` : '') +
+        `\nÖdeme ve teslimat için bilgi rica ederim.`;
+
+      window.open(`https://wa.me/905415956290?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function completeDemoPurchase() {
+      const buyer = validateCheckoutBuyer();
+      if (!buyer) return;
+
+      const dict = translations[currentLang];
+      const titleKey = selectedPackageKey === 'starter' ? 'pkg1.title' : selectedPackageKey === 'market' ? 'pkg2.title' : 'pkg3.title';
+      const orderCode = 'ROZA-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('unlocked-order-code').textContent = orderCode;
+      document.getElementById('unlocked-buyer-name').textContent = `${buyer.name} (${buyer.email})`;
+      document.getElementById('unlocked-pkg-name').textContent = dict[titleKey];
+
+      document.getElementById('checkout-step-form').classList.add('hidden');
+      document.getElementById('checkout-step-unlocked').classList.remove('hidden');
+
+      // Automatically trigger PDF workbook download
+      downloadPurchasedPackagePDF();
+    }
+
+    function downloadPurchasedPackagePDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+      const buyerName = document.getElementById('co-name').value.trim() || 'Participant';
+      const orderCode = document.getElementById('unlocked-order-code').textContent;
+
+      // Cover / Page 1 Header
+      doc.setFillColor(15, 37, 55);
+      doc.rect(0, 0, 210, 42, 'F');
+
+      doc.setTextColor(212, 176, 100);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('ROZA DIS TICARET DANISMANLIGI', 15, 18);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text('Digital Export Training & Strategy Workbook  |  TR • DE • EN', 15, 26);
+      doc.text(`Licensed To: ${buyerName}   |   Order Ref: ${orderCode}`, 15, 34);
+
+      doc.setTextColor(15, 37, 55);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+
+      let fileName = 'Roza_Egitim_Paketi.pdf';
+      let packageHeading = '';
+      let contentLines = [];
+
+      if (selectedPackageKey === 'starter') {
+        fileName = 'Roza_Ihracata_Baslangic_Yol_Haritasi_Paketi.pdf';
+        packageHeading = 'MODUL SETI 1: IHRACATA BASLANGIC & YOL HARITASI PAKETI';
+        contentLines = [
+          '1. IHRACATA HAZIRLIK VE KURUMSAL SUREC ADIMLARI',
+          '   - Urun portfoyunun ihracata uygunluk analizi ve kapasite planlamasi.',
+          '   - Kurumsal kimlik, cok dilli katalog (EN/DE) ve B2B iletisim altyapisi.',
+          '',
+          '2. GTIP (HS CODE) BELIRLEME REHBERI',
+          '   - Ilk 6 hane evrensel armonize sistem kodu, 12 hane Turkiye GTIP yapisi.',
+          '   - Hedef ulke ithalat vergisi ve tarife disi engellerin kontrolu.',
+          '',
+          '3. INCOTERMS 2020 TESLIM SEKILLERI OZET TABLOSU',
+          '   - EXW (Ex Works): Fabrika teslim; tum tasima ve risk aliciya aittir.',
+          '   - FOB (Free On Board): Yukleme limaninda gemi guvertesine teslim.',
+          '   - CIF (Cost, Insurance & Freight): Mal bedeli + sigorta + navlun dahil.',
+          '   - DAP (Delivered At Place): Alicinin belirledigi varis noktasina teslim.',
+          '',
+          '4. ILK IHRACAT KONTROL LISTESI',
+          '   [x] GTIP dogrulamasi   [x] EXW/FOB/CIF fiyatlama   [x] Proforma sablonu'
+        ];
+      } else if (selectedPackageKey === 'market') {
+        fileName = 'Roza_Pazar_Arastirmasi_ve_Musteri_Bulma_Rehberi.pdf';
+        packageHeading = 'MODUL SETI 2: PAZAR ARASTIRMASI & B2B MUSTERI BULMA REHBERI';
+        contentLines = [
+          '1. VERI ODAKLI HEDEF PAZAR SECIMI',
+          '   - ITC TradeMap uzerinden GTIP bazli ithalatci ulkelerin analizi.',
+          '   - Birim fiyat karsilastirmasi ve Turkiye\'nin pazar payi potansiyeli.',
+          '',
+          '2. ALMANYA (DACH) VE AVRUPA PAZARINDA B2B ALICI BULMA',
+          '   - Ithalatci, toptanci (Grosshandel) ve distributor (Fachhaendler) ayrimi.',
+          '   - Sektorel fuar katilimci listeleri, ticaret odalari ve LinkedIn Sales Navigator.',
+          '',
+          '3. HAZIR ILK TEMAS E-POSTA SABLONU (DE / EN)',
+          '   Subject (DE): Zuverlaessiger Hersteller aus der Tuerkei - [Produktgruppe]',
+          '   Subject (EN): Reliable Manufacturing Partner from Turkey - [Product Group]',
+          '   - Kisa, net, sertifika ve uretim kapasitesi odakli 3 paragraflik yapi.',
+          '',
+          '4. TAKIP (FOLLOW-UP) DISIPLINI',
+          '   - Ilk mailden 4 is gunu sonra nazik hatirlatma + urun bilgi foyu gonderimi.'
+        ];
+      } else {
+        fileName = 'Roza_Kapsamli_Dis_Ticaret_Uzmanlik_ve_Mevzuat_Paketi.pdf';
+        packageHeading = 'MODUL SETI 3: KAPSAMLI DIS TICARET UZMANLIK & MEVZUAT PAKETI';
+        contentLines = [
+          '1. ULUSLARARASI ODEME SEKILLERI VE TAHSILAT GUVENCESI',
+          '   - Pesin Odeme (Advance Payment): Ihracatci icin en dusuk riskli yontem.',
+          '   - Akreditif (Letter of Credit - L/C): Banka garantili sartli odeme sistemi.',
+          '   - Vesaik Mukabili (CAD): Evraklarin odeme karsiligi alici bankasina teslimi.',
+          '',
+          '2. DIS TICARET MEVZUATI VE MENSE KURALLARI',
+          '   - A.TR Dolasim Belgesi: AB ile sanayi urunlerinde gumruk birligi muafiyeti.',
+          '   - EUR.1 / EUR-MED: Serbest Ticaret Anlasmasi (STA) olan ulkeler icin mense ispati.',
+          '   - Mense Sahadetnamesi (Certificate of Origin): Urunun uretildigi ulke belgesi.',
+          '',
+          '3. TICARI SOZLESME VE RISK YONETIMI',
+          '   - Proforma faturada teslim suresi, odeme plani, mucbir sebep ve uyusmazlik maddeleri.',
+          '   - Kur riski ve hammadde fiyat degisimlerine karsi teklif gecerlilik suresi yonetimi.'
+        ];
+      }
+
+      doc.text(packageHeading, 15, 56);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.text(contentLines, 15, 68, { lineHeightFactor: 1.6 });
+
+      // Footer
+      doc.setDrawColor(197, 155, 72);
+      doc.line(15, 272, 195, 272);
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Roza Dis Ticaret Danismanligi | WhatsApp: +90 541 595 62 90 | roza.ihracat@gmail.com', 15, 279);
+
+      doc.save(fileName);
+      showToast(translations[currentLang]['toast.pkgDownloaded']);
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Generate & Download Branded PDF Templates via jsPDF
+    function downloadTemplatePDF(type) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      // Header Banner
+      doc.setFillColor(15, 37, 55); // Navy 900
+      doc.rect(0, 0, 210, 34, 'F');
+
+      doc.setTextColor(212, 176, 100); // Gold
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.text('ROZA DIS TICARET DANISMANLIGI', 15, 15);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text('Roza Foreign Trade Consultancy  |  Roza Aussenhandelsberatung', 15, 22);
+      doc.text('WhatsApp: +90 541 595 62 90  |  roza.ihracat@gmail.com  |  @roza.ihracatdanismanligi', 15, 28);
+
+      doc.setTextColor(15, 37, 55);
+      let fileName = 'Roza_Export_Template.pdf';
+
+      if (type === 'proforma') {
+        fileName = 'Roza_Proforma_Invoice_Template.pdf';
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text('PROFORMA INVOICE / PROFORMA FATURA SABLONU', 15, 48);
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        const lines = [
+          'Date / Tarih: ____ / ____ / 2026          Proforma No: PI-2026-001',
+          '----------------------------------------------------------------------------------------------------',
+          'EXPORTER (IHRACATCI FIRMA):                     IMPORTER / BUYER (ALICI FIRMA):',
+          'Company Name: _________________________         Company Name: _________________________',
+          'Address: ______________________________         Address: ______________________________',
+          'Tax ID / VAT: _________________________         VAT / Reg No: _________________________',
+          '----------------------------------------------------------------------------------------------------',
+          'ITEM DESCRIPTION & HS CODE (GTIP)         QTY       UNIT PRICE       TOTAL AMOUNT',
+          '1. ____________________________________   _____     __________       ____________',
+          '2. ____________________________________   _____     __________       ____________',
+          '3. ____________________________________   _____     __________       ____________',
+          '----------------------------------------------------------------------------------------------------',
+          'Delivery Terms (Incoterms 2020):  [ ] EXW   [ ] FCA   [ ] FOB   [ ] CIF   [ ] DAP',
+          'Payment Terms (Odeme Sekli):      [ ] Advance Payment   [ ] LC   [ ] CAD',
+          'Country of Origin (Mense Ulke):   TURKIYE',
+          'Validity Period (Gecerlilik):     15 Days from Proforma Date',
+          'Estimated Lead Time (Teslim):     ____ Weeks after order confirmation',
+          '----------------------------------------------------------------------------------------------------',
+          'Authorized Signature & Stamp / Yetkili Imza & Kase:'
+        ];
+        doc.text(lines, 15, 60, { lineHeightFactor: 1.55 });
+      } else if (type === 'quotation') {
+        fileName = 'Roza_Export_Quotation_Sheet.pdf';
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text('EXPORT QUOTATION & PRICING SHEET / IHRACAT TEKLIF FORMU', 15, 48);
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        const lines = [
+          'Quotation Ref: QTN-2026-001                     Valid Until: ____ / ____ / 2026',
+          'Prepared For (Alici Firma): ___________________________________________________',
+          'Target Market / Port of Destination: __________________________________________',
+          '----------------------------------------------------------------------------------------------------',
+          'PRODUCT & PACKAGING SPECIFICATIONS:',
+          '- Product Name & Technical Spec: ______________________________________________',
+          '- HS Code (GTIP): ____________________   MOQ (Min. Siparis): __________________',
+          '- Packaging Type (Koli / Palet): ______________________________________________',
+          '- Net / Gross Weight & Dimensions: ____________________________________________',
+          '----------------------------------------------------------------------------------------------------',
+          'PRICING OPTIONS (INCOTERMS 2020):',
+          '1) EXW Factory Unit Price:       ___________ EUR / USD',
+          '2) FOB Turkish Port Unit Price:  ___________ EUR / USD',
+          '3) CIF Destination Unit Price:   ___________ EUR / USD',
+          '----------------------------------------------------------------------------------------------------',
+          'Payment Terms: ________________________________________________________________',
+          'Certifications / Quality Standards: ___________________________________________'
+        ];
+        doc.text(lines, 15, 60, { lineHeightFactor: 1.6 });
+      } else if (type === 'checklist') {
+        fileName = 'Roza_Export_Readiness_Checklist.pdf';
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text('12-STEP EXPORT READINESS CHECKLIST / IHRACAT KONTROL LISTESI', 15, 48);
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        const lines = [
+          '[ ] 1. Product HS Code (GTIP) verification for target countries.',
+          '[ ] 2. Target market import duty, quota, and regulatory check.',
+          '[ ] 3. Required quality & compliance certificates (CE, ISO, REACH, etc.).',
+          '[ ] 4. Export price calculation (EXW, FOB, CIF cost breakdown).',
+          '[ ] 5. Multilingual B2B product catalog and technical data sheets (EN / DE).',
+          '[ ] 6. Corporate website and professional domain email readiness.',
+          '[ ] 7. Packaging, labeling, and palletization standards for international transit.',
+          '[ ] 8. Minimum Order Quantity (MOQ) and production lead time definition.',
+          '[ ] 9. Safe payment terms structure (Advance, Letter of Credit, CAD).',
+          '[ ] 10. Verified target buyer / distributor list creation.',
+          '[ ] 11. Sample dispatch policy and proforma invoice preparation.',
+          '[ ] 12. Structured follow-up calendar for international buyer inquiries.'
+        ];
+        doc.text(lines, 15, 62, { lineHeightFactor: 1.75 });
+      } else {
+        fileName = 'Roza_B2B_Buyer_Outreach_Template.pdf';
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text('B2B INTERNATIONAL BUYER OUTREACH TEMPLATE', 15, 48);
+
+        doc.setFontSize(10);
+        doc.setFont('helvetica', 'normal');
+        const lines = [
+          'SUBJECT: Reliable Manufacturer & Supply Partner from Turkey - [Product Group]',
+          '----------------------------------------------------------------------------------------------------',
+          'Dear [Buyer Name / Purchasing Manager],',
+          '',
+          'I hope this message finds you well. Following our market research into leading',
+          'distributors in [Target Country], we would like to introduce [Your Company Name],',
+          'a specialized manufacturer of [Product Group] based in Turkey.',
+          '',
+          'Why Partner With Us:',
+          '- High production capacity with strict European quality standards ([Certificates])',
+          '- Competitive lead times and flexible private-label / OEM options',
+          '- Multilingual export communication (English, German, Turkish)',
+          '',
+          'Attached please find our latest product catalog and technical overview.',
+          'Would you be available for a brief 15-minute introductory call next week',
+          'to discuss your current sourcing requirements?',
+          '',
+          'Best regards / Mit freundlichen Gruessen,',
+          '[Your Name & Title] | [Company Name] | [Phone / Website]'
+        ];
+        doc.text(lines, 15, 60, { lineHeightFactor: 1.55 });
+      }
+
+      // Footer Note on PDF
+      doc.setDrawColor(197, 155, 72);
+      doc.line(15, 272, 195, 272);
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Prepared by Roza Dis Ticaret Danismanligi | Strategic Export Consulting, Market Research & Training', 15, 279);
+
+      doc.save(fileName);
+      showToast(translations[currentLang]['toast.pdfReady']);
+    }
+
+    // Handle Quick Consultation Form
+    function submitInquiry(channel) {
+      const name = document.getElementById('f-name').value.trim();
+      const service = document.getElementById('f-service').value;
+      const product = document.getElementById('f-product').value.trim();
+      const message = document.getElementById('f-message').value.trim();
+
+      if (!name || !message) {
+        showToast(translations[currentLang]['toast.fillRequired']);
+        return;
+      }
+
+      const fullText =
+        `Merhaba Roza Dış Ticaret Danışmanlığı,\n\n` +
+        `Ad / Firma: ${name}\n` +
+        `Hizmet: ${service}\n` +
+        (product ? `Ürün / Hedef Ülke: ${product}\n` : '') +
+        `Not: ${message}`;
+
+      if (channel === 'whatsapp') {
+        const waUrl = `https://wa.me/905415956290?text=${encodeURIComponent(fullText)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        const subject = encodeURIComponent(`Danışmanlık Talebi - ${name}`);
+        const body = encodeURIComponent(fullText);
+        window.location.href = `mailto:roza.ihracat@gmail.com?subject=${subject}&body=${body}`;
+      }
+    }
+  </script>
+</body>
+</html>
